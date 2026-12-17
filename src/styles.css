@@ -44,6 +44,7 @@ h1{font-size:clamp(3.4rem,9vw,8rem);text-transform:uppercase}
 mark{background:var(--y);color:#14213d;padding:0 .12em;display:inline-block;transform:rotate(-2deg)}
 .alt{color:#14213d;border-color:#14213d}
 .cloud{height:70px;margin-top:-69px;position:relative;z-index:3;background:radial-gradient(circle at 50% 100%,var(--bg) 68%,#0000 70%) 0 100%/140px 140px repeat-x}
+.hero + .cloud{display:none}
 .stats{margin-top:20px}.stats div{color:#14213d;background:#bdeeff;transform:rotate(-2deg)}
 .stats div:nth-child(2){background:var(--y);transform:rotate(2deg)}.stats div:nth-child(3){background:#ffc7a8}.stats div:nth-child(4){background:#ffc4c8;transform:rotate(2deg)}
 .run{background:var(--r);color:#fff;overflow:hidden;white-space:nowrap;font:2rem Anton,sans-serif;padding:14px 0;transform:rotate(-2deg) scale(1.03)}
