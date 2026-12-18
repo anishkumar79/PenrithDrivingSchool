@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from 'react-router-dom';
 import PricesPage from './pages/PricesPage';
 import LessonsPage from './pages/LessonsPage';
 import AreasPage from './pages/AreasPage';
@@ -320,11 +320,11 @@ export default function App() {
         <Link to="/" className="brand">
           <img src="/assets/logo.webp" alt="Penrith Driving School" />
         </Link>
-        <Link to="/">Home</Link>
-        <Link to="/lessons">Lessons</Link>
-        <Link to="/areas">Lesson Areas</Link>
-        <Link to="/prices">Prices</Link>
-        <Link to="/faq">FAQs</Link>
+        <NavLink to="/" end>Home</NavLink>
+        <NavLink to="/lessons">Lessons</NavLink>
+        <NavLink to="/areas">Lesson Areas</NavLink>
+        <NavLink to="/prices">Prices</NavLink>
+        <NavLink to="/faq">FAQs</NavLink>
         <a className="btn" href="tel:0426446955">
           0426 446 955
         </a>
