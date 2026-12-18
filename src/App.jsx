@@ -398,6 +398,30 @@ export default function App() {
             <p>Automatic &amp; Manual driving lessons across Penrith &amp; surrounding suburbs.</p>
             <p><strong>Geoff (Auto/Manual):</strong> <a href="tel:0426446955">0426 446 955</a></p>
             <p><strong>Marina (Auto):</strong> <a href="tel:0433377173">0433 377 173</a></p>
+            <div className="footer-socials">
+              <a
+                href="https://www.facebook.com/penrithdrivingschool"
+                target="_blank"
+                rel="noreferrer"
+                className="social-btn"
+                aria-label="Penrith Driving School on Facebook"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9v-2.89h2.54V9.8c0-2.51 1.49-3.89 3.78-3.89 1.09 0 2.24.19 2.24.19v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z" />
+                </svg>
+                Facebook
+              </a>
+              <a
+                href="mailto:penrithdrivingschool@gmail.com"
+                className="social-btn"
+                aria-label="Email Penrith Driving School"
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+                  <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                </svg>
+                Gmail
+              </a>
+            </div>
           </div>
           <div>
             <h4>Quick Links</h4>

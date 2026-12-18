@@ -119,3 +119,7 @@ section h2::after{content:"";display:block;width:64px;height:5px;background:var(
 .card{border-top:4px solid var(--y)}
 .dark-sec .card{border-top:4px solid var(--sky)}
 .footer-logo{height:58px;width:auto;display:inline-block;margin-bottom:14px;object-fit:contain;background:#fff;padding:8px 14px;border-radius:14px;box-shadow:0 8px 20px #0003}
+
+.footer-socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.social-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:30px;background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:.88rem;border:1px solid rgba(255,255,255,.22);transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.social-btn:hover{background:var(--y);color:#14213d;transform:translateY(-2px);opacity:1!important;text-decoration:none!important}
