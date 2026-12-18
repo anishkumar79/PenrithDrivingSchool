@@ -335,39 +335,78 @@ export default function App() {
         <Route path="/faq" element={<FaqPage />} />
       </Routes>
 
-      <footer className="pad">
-        <p>
-          Also from us:{' '}
-          <a href="https://www.pdsvehicleinspections.com.au/">pre-purchase car inspections</a>
-        </p>
-        <p>
-          <a href="https://penrithdrivingschool.com.au/policies/">Policies</a>,{' '}
-          <a href="https://penrithdrivingschool.com.au/terms-and-conditions/">terms</a> and{' '}
-          <Link to="/faq">FAQs</Link>
-        </p>
-        <p>To report misconduct by a driving instructor, call Transport for NSW on 131 500.</p>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'flex-end',
-            marginTop: '12px',
-          }}
-        >
-          <a
-            href="https://jobgen.ai/"
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              color: '#3fd0f7',
-              fontWeight: 700,
-              letterSpacing: '0.06em',
-              textDecoration: 'none',
-            }}
-          >
+      <section className="pad dark-sec rv" id="features">
+        <h2>Why Learn With Us</h2>
+        <div className="cards">
+          <div className="card">
+            <h3>Dual-Controlled Cars</h3>
+            <p>Modern automatic and manual vehicles fitted with dual controls for maximum safety and confidence.</p>
+          </div>
+          <div className="card">
+            <h3>Geoff &amp; Marina</h3>
+            <p>Patient, RMS-accredited male (Geoff — Auto &amp; Manual) and female (Marina — Auto) instructors.</p>
+          </div>
+          <div className="card">
+            <h3>3-for-1 Logbook Hours</h3>
+            <p>Every 1-hour structured lesson counts as 3 hours in your NSW learner logbook (up to 10 hours).</p>
+          </div>
+          <div className="card">
+            <h3>Test Day Car Hire</h3>
+            <p>Pre-test warm-up lesson plus use of our dual-controlled car for your Service NSW driving test.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="pad light-sec rv" id="reviews">
+        <h2>4.8 ★ Google Reviews</h2>
+        <div className="cards">
+          <div className="card review-card">
+            <div className="stars">★★★★★</div>
+            <p>"Geoff was super calm and patient. Passed my P1 driving test on the first go at Penrith Service NSW!"</p>
+            <strong>— Liam T., Penrith</strong>
+          </div>
+          <div className="card review-card">
+            <div className="stars">★★★★★</div>
+            <p>"Marina made me feel so comfortable behind the wheel. Clear instructions and great local test route tips."</p>
+            <strong>— Sarah K., Glenmore Park</strong>
+          </div>
+          <div className="card review-card">
+            <div className="stars">★★★★★</div>
+            <p>"Best driving school in Penrith. Punctual, professional, and great value lesson packages."</p>
+            <strong>— Daniel M., Jordan Springs</strong>
+          </div>
+        </div>
+      </section>
+
+      <footer className="pad site-footer">
+        <div className="footer-grid">
+          <div>
+            <h3>Penrith Driving School</h3>
+            <p>Automatic &amp; Manual driving lessons across Penrith &amp; surrounding suburbs.</p>
+            <p><strong>Geoff (Auto/Manual):</strong> <a href="tel:0426446955">0426 446 955</a></p>
+            <p><strong>Marina (Auto):</strong> <a href="tel:0433377173">0433 377 173</a></p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <p><Link to="/">Home</Link></p>
+            <p><Link to="/lessons">Lessons</Link></p>
+            <p><Link to="/areas">Lesson Areas</Link></p>
+            <p><Link to="/prices">Prices</Link></p>
+            <p><Link to="/faq">FAQs</Link></p>
+          </div>
+          <div>
+            <h4>Info &amp; Policies</h4>
+            <p><a href="https://www.pdsvehicleinspections.com.au/">Pre-purchase car inspections</a></p>
+            <p><a href="https://penrithdrivingschool.com.au/policies/">Policies</a> &amp; <a href="https://penrithdrivingschool.com.au/terms-and-conditions/">Terms</a></p>
+            <p>Report instructor misconduct: Transport for NSW on 131 500.</p>
+          </div>
+        </div>
+        <div className="big">PENRITH</div>
+        <div className="footer-bottom">
+          <a href="https://jobgen.ai/" target="_blank" rel="noreferrer">
             POWERED BY JOBGEN.AI
           </a>
         </div>
-        <div className="big">PENRITH</div>
       </footer>
       <Chatbot />
     </BrowserRouter>
