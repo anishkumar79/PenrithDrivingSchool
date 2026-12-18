@@ -16,6 +16,7 @@ const SUBURBS = [
 ];
 
 function HomePage() {
+  const [suburbQuery, setSuburbQuery] = useState('');
   const [form, setForm] = useState({
     Name: '',
     Phone: '',
@@ -221,10 +222,40 @@ function HomePage() {
         </div>
       </section>
 
+      <section className="pad dark-sec rv" id="how-it-works">
+        <h2>How It Works</h2>
+        <div className="cards steps-grid">
+          <div className="card">
+            <span className="step-num">01</span>
+            <h3>Book Your Lesson</h3>
+            <p>Choose Automatic or Manual, pick your preferred time, and book online or by phone in minutes.</p>
+          </div>
+          <div className="card">
+            <span className="step-num">02</span>
+            <h3>Learn with Geoff or Marina</h3>
+            <p>Build real-world confidence in dual-controlled cars with 35+ years of local Penrith expertise.</p>
+          </div>
+          <div className="card">
+            <span className="step-num">03</span>
+            <h3>Pass Your P1 Test</h3>
+            <p>Master local Service NSW test routes with mock tests and optional test-day car hire.</p>
+          </div>
+        </div>
+      </section>
+
       <section id="areas" className="rv">
         <h2>Where we teach</h2>
+        <div className="suburb-search">
+          <input
+            type="search"
+            placeholder="Search your suburb (e.g. Jordan Springs, Glenmore Park)..."
+            value={suburbQuery}
+            onChange={(e) => setSuburbQuery(e.target.value)}
+            aria-label="Search suburbs"
+          />
+        </div>
         <ul>
-          {SUBURBS.map((s) => (
+          {SUBURBS.filter((s) => s.toLowerCase().includes(suburbQuery.toLowerCase())).map((s) => (
             <li key={s}>{s}</li>
           ))}
         </ul>
