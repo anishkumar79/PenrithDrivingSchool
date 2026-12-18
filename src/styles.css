@@ -99,3 +99,8 @@ footer{text-align:center}footer .big{color:var(--y);line-height:1}
 .footer-bottom{margin-top:18px;padding-top:14px;border-top:1px solid #ffffff26;text-align:center}
 .footer-bottom a{color:var(--sky);font-weight:700;letter-spacing:.08em;text-decoration:none;font-size:.9rem}
 .footer-bottom a:hover{text-decoration:underline}
+
+.review-card{transition:transform .3s cubic-bezier(.22,1,.36,1),box-shadow .3s ease}
+.review-card:hover{transform:translateY(-6px) scale(1.015);box-shadow:0 18px 40px #0002}
+.review-card:hover .stars{transform:scale(1.08);transition:transform .25s ease}
+.footer-logo{height:56px;width:auto;display:block;margin-bottom:14px;object-fit:contain}

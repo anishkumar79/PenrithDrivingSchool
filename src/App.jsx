@@ -335,6 +335,37 @@ export default function App() {
         <Route path="/faq" element={<FaqPage />} />
       </Routes>
 
+      <section className="pad light-sec rv" id="reviews">
+        <h2>4.8 ★ Google Reviews</h2>
+        <div className="cards">
+          <div className="card review-card">
+            <div className="stars">★★★★★</div>
+            <p>"Geoff was super calm and patient. Passed my P1 driving test on the first go at Penrith Service NSW!"</p>
+            <strong>— Penrith Learner Driver</strong>
+          </div>
+          <div className="card review-card">
+            <div className="stars">★★★★★</div>
+            <p>"Marina made me feel so comfortable behind the wheel. Clear instructions and great local test route tips."</p>
+            <strong>— Glenmore Park Student</strong>
+          </div>
+          <div className="card review-card">
+            <div className="stars">★★★★★</div>
+            <p>"35+ years of local knowledge really shows. Punctual, professional, and focused on real road safety."</p>
+            <strong>— South Penrith Student</strong>
+          </div>
+        </div>
+        <div style={{ textAlign: 'center', marginTop: '28px' }}>
+          <a
+            className="btn"
+            href="https://www.google.com/maps/place/Penrith+Driving+School/@-33.7688279,150.6947391,17z/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Read All Google Reviews
+          </a>
+        </div>
+      </section>
+
       <section className="pad dark-sec rv" id="features">
         <h2>Why Learn With Us</h2>
         <div className="cards">
@@ -357,31 +388,10 @@ export default function App() {
         </div>
       </section>
 
-      <section className="pad light-sec rv" id="reviews">
-        <h2>4.8 ★ Google Reviews</h2>
-        <div className="cards">
-          <div className="card review-card">
-            <div className="stars">★★★★★</div>
-            <p>"Geoff was super calm and patient. Passed my P1 driving test on the first go at Penrith Service NSW!"</p>
-            <strong>— Liam T., Penrith</strong>
-          </div>
-          <div className="card review-card">
-            <div className="stars">★★★★★</div>
-            <p>"Marina made me feel so comfortable behind the wheel. Clear instructions and great local test route tips."</p>
-            <strong>— Sarah K., Glenmore Park</strong>
-          </div>
-          <div className="card review-card">
-            <div className="stars">★★★★★</div>
-            <p>"Best driving school in Penrith. Punctual, professional, and great value lesson packages."</p>
-            <strong>— Daniel M., Jordan Springs</strong>
-          </div>
-        </div>
-      </section>
-
       <footer className="pad site-footer">
         <div className="footer-grid">
           <div>
-            <h3>Penrith Driving School</h3>
+            <img src="/assets/logo.webp" alt="Penrith Driving School" className="footer-logo" />
             <p>Automatic &amp; Manual driving lessons across Penrith &amp; surrounding suburbs.</p>
             <p><strong>Geoff (Auto/Manual):</strong> <a href="tel:0426446955">0426 446 955</a></p>
             <p><strong>Marina (Auto):</strong> <a href="tel:0433377173">0433 377 173</a></p>
@@ -401,7 +411,6 @@ export default function App() {
             <p>Report instructor misconduct: Transport for NSW on 131 500.</p>
           </div>
         </div>
-        <div className="big">PENRITH</div>
         <div className="footer-bottom">
           <a href="https://jobgen.ai/" target="_blank" rel="noreferrer">
             POWERED BY JOBGEN.AI
