@@ -187,8 +187,9 @@ function HomePage() {
 
       <section className="rv">
         <h2>Meet your instructors</h2>
-        <div className="cards">
-          <div className="card">
+        <div className="cards instructors-grid">
+          <div className="card instructor-card">
+            <img src="/assets/geoff.jpg" alt="Geoff - Driving Instructor" className="instructor-img" loading="lazy" />
             <h3>Geoff</h3>
             <p>Automatic and manual lessons, and driving assessments. Also a licensed motor mechanic.</p>
             <p>
@@ -197,7 +198,8 @@ function HomePage() {
               </a>
             </p>
           </div>
-          <div className="card">
+          <div className="card instructor-card">
+            <img src="/assets/marina.jpg" alt="Marina - Driving Instructor" className="instructor-img" loading="lazy" />
             <h3>Marina</h3>
             <p>Automatic lessons and driving assessments. Has held a licence for 36 years.</p>
             <p>
@@ -206,7 +208,7 @@ function HomePage() {
               </a>
             </p>
           </div>
-          <div className="card">
+          <div className="card instructor-card">
             <h3>Reviews</h3>
             <p>Read what students and parents say about us.</p>
             <p>
