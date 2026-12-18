@@ -5,6 +5,7 @@ import LessonsPage from './pages/LessonsPage';
 import AreasPage from './pages/AreasPage';
 import FaqPage from './pages/FaqPage';
 import CopyrightPopup from './components/CopyrightPopup';
+import Chatbot from './components/Chatbot';
 
 const SUBURBS = [
   'Penrith', 'South Penrith', 'Cranebrook', 'Jordan Springs', 'Glenmore Park',
@@ -368,6 +369,7 @@ export default function App() {
         </div>
         <div className="big">PENRITH</div>
       </footer>
+      <Chatbot />
     </BrowserRouter>
   );
 }
