@@ -1,91 +1,158 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { PRICING } from '../data/schoolData';
+import { useScrollReveal } from '../components/MotionPrimitives';
 
 export default function PricesPage() {
+  const [tab, setTab] = useState('all');
+  useScrollReveal([tab]);
+
+  const showAuto = tab === 'all' || tab === 'auto';
+  const showManual = tab === 'all' || tab === 'manual';
+
   return (
-    <>
-      <header
-        className="pad"
-        style={{
-          paddingTop: '170px',
-          textAlign: 'center',
-          color: '#14213d',
-          background: 'linear-gradient(#7fc8f5,#e4f6ff)',
-        }}
-      >
-        <h1>
-          <mark>Lesson</mark> prices
-        </h1>
-        <p>All prices include GST.</p>
-      </header>
-      <div className="cloud" />
+    <main>
+      <section className="page-hero theme-dark">
+        <div className="container">
+          <span className="eyebrow eyebrow-gold">GST Included &bull; No Hidden Fees</span>
+          <h1 className="page-hero-title">
+            Clear lesson <span className="text-gold">prices</span>
+          </h1>
+          <p className="page-hero-sub">
+            Single 60-minute lessons or discounted blocks of 3, 5, and 10 lessons. Valid for 6 months from purchase.
+          </p>
+        </div>
+      </section>
 
-      <section>
-        <div className="cards">
-          <div className="card" style={{ background: '#bdeeff', color: '#14213d' }}>
-            <h3 className="big" style={{ fontSize: '2.4rem' }}>
-              Automatic
-            </h3>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>1 lesson (60 min)</span>
-              <b>$85</b>
-            </p>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>3 lessons</span>
-              <b>$252</b>
-            </p>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>5 lessons</span>
-              <b>$415</b>
-            </p>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>10 lessons</span>
-              <b>$830</b>
-            </p>
-            <p style={{ marginTop: '16px' }}>
-              <Link className="btn" style={{ background: '#14213d', color: '#fff' }} to="/#book">
-                Ask about this
-              </Link>
-            </p>
+      <section className="section theme-light">
+        <div className="container">
+          <div className="center-toggle">
+            <div className="segmented-toggle" role="tablist" aria-label="Filter prices">
+              {[
+                { id: 'all', label: 'Compare Both' },
+                { id: 'auto', label: 'Automatic' },
+                { id: 'manual', label: 'Manual' },
+              ].map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === t.id}
+                  className={tab === t.id ? 'active' : ''}
+                  onClick={() => setTab(t.id)}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <div className="card" style={{ background: '#ffe600', color: '#14213d' }}>
-            <h3 className="big" style={{ fontSize: '2.4rem' }}>
-              Manual
-            </h3>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>1 lesson (60 min)</span>
-              <b>$90</b>
-            </p>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>3 lessons</span>
-              <b>$267</b>
-            </p>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>5 lessons</span>
-              <b>$440</b>
-            </p>
-            <p style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '2px dashed #14213d55', padding: '12px 0' }}>
-              <span>10 lessons</span>
-              <b>$880</b>
-            </p>
-            <p style={{ marginTop: '16px' }}>
-              <Link className="btn" style={{ background: '#14213d', color: '#fff' }} to="/#book">
-                Ask about this
-              </Link>
-            </p>
+          <div className={`compare-grid ${tab !== 'all' ? 'single' : ''}`}>
+            {showAuto && (
+              <div className="compare-card reveal">
+                <div className="compare-head">
+                  <div>
+                    <span className="eyebrow">Geoff or Marina</span>
+                    <h2>Automatic</h2>
+                  </div>
+                  <span className="compare-from">From $85</span>
+                </div>
+                <div className="compare-rows">
+                  {PRICING.auto.packages.map((p) => (
+                    <div key={p.id} className={`compare-row ${p.popular ? 'highlight' : ''}`}>
+                      <div>
+                        <strong>{p.name}</strong>
+                        <small>{p.count} &bull; ${p.perHour}/hr</small>
+                      </div>
+                      <div className="compare-price">
+                        <b>${p.price}</b>
+                        {p.save > 0 && <span className="save-pill">Save ${p.save}</span>}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="compare-row">
+                    <div>
+                      <strong>Pre-test lesson</strong>
+                      <small>Includes assessment</small>
+                    </div>
+                    <div className="compare-price">
+                      <b>From $100</b>
+                    </div>
+                  </div>
+                </div>
+                <Link to="/#book" className="btn btn-gold btn-block">
+                  Enquire About Automatic →
+                </Link>
+              </div>
+            )}
+
+            {showManual && (
+              <div className="compare-card dark reveal">
+                <div className="compare-head">
+                  <div>
+                    <span className="eyebrow eyebrow-gold">With Geoff</span>
+                    <h2>Manual</h2>
+                  </div>
+                  <span className="compare-from gold">From $90</span>
+                </div>
+                <div className="compare-rows">
+                  {PRICING.manual.packages.map((p) => (
+                    <div key={p.id} className={`compare-row ${p.popular ? 'highlight' : ''}`}>
+                      <div>
+                        <strong>{p.name}</strong>
+                        <small>{p.count} &bull; ${p.perHour}/hr</small>
+                      </div>
+                      <div className="compare-price">
+                        <b>${p.price}</b>
+                        {p.save > 0 && <span className="save-pill">Save ${p.save}</span>}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="compare-row">
+                    <div>
+                      <strong>Pre-test lesson</strong>
+                      <small>Includes assessment</small>
+                    </div>
+                    <div className="compare-price">
+                      <b>From $105</b>
+                    </div>
+                  </div>
+                </div>
+                <Link to="/#book" className="btn btn-gold btn-block">
+                  Enquire About Manual →
+                </Link>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      <section>
-        <h2>Before your test</h2>
-        <div className="cards">
-          <div className="card">Pre-test lessons start from $100 (automatic) and $105 (manual).</div>
-          <div className="card">90 and 120 minute lessons are also available.</div>
-          <div className="card">Lessons or tests outside our normal areas cost a little more. Contact us for a price.</div>
+      <section className="section theme-dark">
+        <div className="container">
+          <div className="section-head reveal">
+            <span className="eyebrow eyebrow-gold">Good To Know</span>
+            <h2 className="section-title">Payment &amp; package notes</h2>
+          </div>
+          <div className="info-cards-grid">
+            <div className="info-card reveal">
+              <h3>90 &amp; 120 Min Sessions</h3>
+              <p>Longer lessons are available when you want extra highway, parking, or test-route practice in one booking.</p>
+            </div>
+            <div className="info-card reveal">
+              <h3>Prepaid Bookings</h3>
+              <p>Lessons and packages must be prepaid before bookings are confirmed or reserved. Packages are valid for 6 months.</p>
+            </div>
+            <div className="info-card reveal">
+              <h3>Avoid Extra Fees</h3>
+              <p>Direct bank/internet transfer, EFTPOS, or card over the phone avoid extra fees. PayPal orders incur processing fees.</p>
+            </div>
+            <div className="info-card reveal">
+              <h3>Extended Areas</h3>
+              <p>Lessons or tests outside our normal 22 core Penrith suburbs incur a small surcharge. Contact us for an exact quote.</p>
+            </div>
+          </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

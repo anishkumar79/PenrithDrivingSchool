@@ -1,90 +1,115 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { CORE_SUBURBS, EXTENDED_SUBURBS } from '../data/schoolData';
+import { useScrollReveal } from '../components/MotionPrimitives';
 
 export default function AreasPage() {
+  const [query, setQuery] = useState('');
+  useScrollReveal([]);
+
+  const q = query.trim().toLowerCase();
+  const coreFiltered = CORE_SUBURBS.filter((s) => s.toLowerCase().includes(q));
+  const extFiltered = EXTENDED_SUBURBS.filter((s) => s.toLowerCase().includes(q));
+
   return (
-    <>
-      <header
-        className="pad"
-        style={{
-          paddingTop: '170px',
-          textAlign: 'center',
-          color: '#14213d',
-          background: 'linear-gradient(#7fc8f5,#e4f6ff)',
-        }}
-      >
-        <h1>
-          Lesson <mark>areas</mark>
-        </h1>
-        <p>Local driving lessons in Penrith and surrounding suburbs.</p>
-      </header>
-      <div className="cloud" />
+    <main>
+      <section className="page-hero theme-dark">
+        <div className="container">
+          <span className="eyebrow eyebrow-gold">Local Pickup &amp; Test Routes</span>
+          <h1 className="page-hero-title">
+            Lesson <span className="text-gold">areas</span>
+          </h1>
+          <p className="page-hero-sub">
+            Serving Penrith and 21 neighbouring core suburbs with pickup and drop-off.
+          </p>
+        </div>
+      </section>
 
-      <section>
-        <h2>Where we teach</h2>
-        <div className="cards">
-          <div className="card" style={{ background: '#bdeeff', color: '#14213d', textAlign: 'center' }}>
-            <p><b>Blue Hills</b></p>
-            <p><b>Cambridge Gardens</b></p>
-            <p><b>Cambridge Park</b></p>
-            <p><b>Claremont Meadows</b></p>
-            <p><b>Cranebrook</b></p>
-            <p><b>Werrington</b></p>
-            <p><b>Werrington County</b></p>
+      <section className="section theme-light">
+        <div className="container">
+          <div className="suburb-search-bar large reveal">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              type="search"
+              placeholder="Search your suburb..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              aria-label="Search lesson area suburbs"
+            />
           </div>
-          <div className="card" style={{ background: '#ffe600', color: '#14213d', textAlign: 'center' }}>
-            <p><b>Regentville</b></p>
-            <p><b>South Penrith</b></p>
-            <p><b>Glenmore Park</b></p>
-            <p><b>Mulgoa Rise</b></p>
-            <p><b>Jamisontown</b></p>
-            <p><b>Jordan Springs</b></p>
-            <p><b>Kingswood</b></p>
-          </div>
-          <div className="card" style={{ background: '#ffc7a8', color: '#14213d', textAlign: 'center' }}>
-            <p><b>Penrith</b></p>
-            <p><b>Kingswood Park</b></p>
-            <p><b>Lapstone</b></p>
-            <p><b>Leonay</b></p>
-            <p><b>Emu Heights</b></p>
-            <p><b>Emu Plains</b></p>
-            <p><b>Orchard Hills</b></p>
-            <p><b>Caddens</b></p>
+
+          <div className="areas-two-col">
+            <div className="area-group-card reveal">
+              <div className="area-group-head">
+                <span className="area-badge ok">Standard Pickup</span>
+                <h2>Core Suburbs ({coreFiltered.length})</h2>
+              </div>
+              <div className="suburb-chips left">
+                {coreFiltered.map((s) => (
+                  <span key={s} className="suburb-chip core">
+                    <i>✓</i> {s}
+                  </span>
+                ))}
+                {!coreFiltered.length && <p className="empty-text">No core suburbs match “{query}”.</p>}
+              </div>
+            </div>
+
+            <div className="area-group-card warn reveal">
+              <div className="area-group-head">
+                <span className="area-badge warn">Extra Fee Applies</span>
+                <h2>Extended Areas ({extFiltered.length})</h2>
+              </div>
+              <p className="area-note">
+                We don’t generally pick up in these suburbs. If we do, an extra fee applies — or meet us at Penrith Station / Jamison Park.
+              </p>
+              <div className="suburb-chips left">
+                {extFiltered.map((s) => (
+                  <span key={s} className="suburb-chip ext">
+                    {s}
+                  </span>
+                ))}
+                {!extFiltered.length && <p className="empty-text">No extended suburbs match “{query}”.</p>}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      <section style={{ background: 'var(--soft)' }}>
-        <h2>Why the area matters</h2>
-        <p style={{ maxWidth: '70ch', margin: 'auto' }}>
-          We prefer lessons in areas that cover what the driving test looks at: traffic lights,
-          roundabouts, quiet streets, main and multi-lane roads, intersections, hills, bends and
-          crests. New drivers start on quieter roads and move on to harder ones.
-        </p>
-      </section>
-
-      <section>
-        <h2>Pick ups</h2>
-        <div className="cards">
-          <div className="card">
-            We do not generally pick up from Silverdale, Warragamba, Wallacia, Luddenham, Mulgoa,
-            Mt Druitt, St Clair, Castlereagh, Glenbrook, Blaxland, Mt Riverview, Kemps Creek or
-            Badgerys Creek. If we do, there is an extra fee.
+      <section className="section theme-dark">
+        <div className="container">
+          <div className="info-cards-grid">
+            <div className="info-card reveal">
+              <h3>Why the area matters</h3>
+              <p>
+                We teach in areas covering what Service NSW tests: traffic lights, roundabouts,
+                quiet streets, multi-lane roads, intersections, hills, bends, and crests.
+              </p>
+            </div>
+            <div className="info-card reveal">
+              <h3>Easy meeting points</h3>
+              <p>
+                Living further out? Meet us conveniently at Penrith Station, Jamison Park, or
+                another agreed local spot to avoid travel surcharges.
+              </p>
+            </div>
+            <div className="info-card reveal">
+              <h3>Operating hours</h3>
+              <p>
+                Monday to Friday 7 am to 6 pm, and weekends 7 am to 1 pm. Lessons outside these
+                hours may attract a surcharge.
+              </p>
+            </div>
           </div>
-          <div className="card">
-            Living farther out? Meet us at Penrith station, Jamison Park or another agreed spot.
-          </div>
-          <div className="card">
-            Lessons run Monday to Friday 7 am to 6 pm, weekends 7 am to 1 pm. Other times may
-            attract a surcharge.
+          <div className="center-action reveal" style={{ marginTop: '36px' }}>
+            <Link to="/#book" className="btn btn-gold btn-lg">
+              Ask About Your Suburb →
+            </Link>
           </div>
         </div>
-        <p style={{ textAlign: 'center', marginTop: '30px' }}>
-          <Link className="btn" to="/#book">
-            Ask about your suburb
-          </Link>
-        </p>
       </section>
-    </>
+    </main>
   );
 }
