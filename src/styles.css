@@ -1226,8 +1226,10 @@ textarea {
    ========================================================================== */
 .instructors-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-  gap: 28px;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 24px;
+  max-width: 960px;
+  margin: 0 auto;
   perspective: 1200px;
 }
 
@@ -1249,7 +1251,7 @@ textarea {
 .instructor-3d {
   background: var(--dark-surface);
   border: 1px solid var(--dark-line);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1266,16 +1268,24 @@ textarea {
 
 .instructor-photo-wrap {
   position: relative;
-  aspect-ratio: 16 / 11;
+  height: 225px;
   overflow: hidden;
   background: var(--dark-surface-2);
+}
+
+.instructor-photo-wrap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(15, 20, 32, 0.72) 100%);
+  pointer-events: none;
 }
 
 .instructor-photo-wrap img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center 22%;
   transition: transform 0.6s var(--ease-out);
 }
 
@@ -1285,20 +1295,21 @@ textarea {
 
 .instructor-role-pill {
   position: absolute;
-  left: 18px;
-  bottom: 16px;
-  background: rgba(7, 9, 15, 0.82);
+  left: 16px;
+  bottom: 14px;
+  z-index: 2;
+  background: rgba(7, 9, 15, 0.84);
   backdrop-filter: blur(8px);
   color: var(--gold);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 5px 12px;
+  padding: 4px 11px;
   border-radius: var(--radius-pill);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 800;
 }
 
 .instructor-body {
-  padding: 28px;
+  padding: 22px 24px;
   display: flex;
   flex-direction: column;
   flex: 1;
@@ -1309,47 +1320,49 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .instructor-head h3 {
   font-family: var(--font-display);
   font-weight: 400;
-  font-size: 2.2rem;
+  font-size: 1.85rem;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   line-height: 1;
 }
 
 .verified-dot {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   color: #4ade80;
   background: rgba(74, 222, 128, 0.12);
   border: 1px solid rgba(74, 222, 128, 0.28);
-  padding: 4px 10px;
+  padding: 3px 9px;
   border-radius: var(--radius-pill);
 }
 
 .instructor-bio {
   color: var(--dark-muted);
-  margin-bottom: 18px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  margin-bottom: 14px;
   flex: 1;
 }
 
 .instructor-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 22px;
+  gap: 7px;
+  margin-bottom: 18px;
 }
 
 .instructor-tags span {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   background: var(--dark-surface-2);
   border: 1px solid var(--dark-line);
-  padding: 5px 12px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
 }
 
@@ -1361,7 +1374,9 @@ textarea {
 
 .instructor-actions .btn {
   flex: 1;
-  min-width: 150px;
+  min-width: 140px;
+  padding: 11px 16px;
+  font-size: 0.88rem;
 }
 
 /* ==========================================================================
