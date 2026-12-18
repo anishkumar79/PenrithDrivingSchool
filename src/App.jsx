@@ -79,6 +79,7 @@ function HomePage() {
           onError={(e) => e.currentTarget.remove()}
         />
         <div>
+          <span className="hero-badge">4.8 ★ Google Rated • 35+ Years in Penrith</span>
           <h1>
             Get your <mark>L</mark> to licence
           </h1>
