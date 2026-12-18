@@ -140,3 +140,14 @@ h3,h4{font-family:"Space Grotesk","DM Sans",sans-serif;letter-spacing:-.01em}
 nav a.active{color:var(--r);font-weight:700;position:relative}
 nav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2.5px;background:var(--r);border-radius:2px}
 section .cards,section .fan,section .split,footer .footer-grid{max-width:1220px;margin-left:auto;margin-right:auto}
+
+::selection{background:var(--y);color:#0f172a}
+.stats div{transform:none!important;border:1px solid rgba(15,23,42,.08);box-shadow:0 4px 6px -1px rgba(15,23,42,.05),0 18px 36px -10px rgba(15,23,42,.12)}
+.stats .big{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.run{transform:none;font-size:1.4rem;letter-spacing:.08em;padding:12px 0;background:linear-gradient(90deg,#0f172a,#1e293b)}
+.btn{box-shadow:0 4px 14px rgba(250,204,21,.35);letter-spacing:.01em}
+.btn:active{transform:translateY(-1px) scale(.98)}
+.card{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -8px rgba(15,23,42,.1)}
+.dark-sec .card{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 40px -10px rgba(0,0,0,.45)}
+details{transition:background-color .2s ease;padding:18px 12px;border-radius:12px}
+details[open]{background:rgba(56,189,248,.08)}
