@@ -98,9 +98,9 @@ export function AnimatedCounter({ target, suffix = '', duration = 1100 }) {
   );
 }
 
-export function TiltCard({ children, className = '', maxTilt = 7 }) {
+export function TiltCard({ children, className = '', style: outerStyle = {}, maxTilt = 7 }) {
   const cardRef = useRef(null);
-  const [style, setStyle] = useState({});
+  const [tiltStyle, setTiltStyle] = useState({});
   const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMove = (e) => {
@@ -112,7 +112,7 @@ export function TiltCard({ children, className = '', maxTilt = 7 }) {
     const py = (e.clientY - rect.top) / rect.height;
     const rx = (0.5 - py) * maxTilt * 2;
     const ry = (px - 0.5) * maxTilt * 2;
-    setStyle({
+    setTiltStyle({
       transform: `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`,
       transition: 'transform 120ms ease-out',
     });
@@ -120,7 +120,7 @@ export function TiltCard({ children, className = '', maxTilt = 7 }) {
   };
 
   const handleLeave = () => {
-    setStyle({
+    setTiltStyle({
       transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
       transition: 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
     });
@@ -131,7 +131,7 @@ export function TiltCard({ children, className = '', maxTilt = 7 }) {
     <div
       ref={cardRef}
       className={`tilt-card ${className}`}
-      style={style}
+      style={{ ...outerStyle, ...tiltStyle }}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
     >

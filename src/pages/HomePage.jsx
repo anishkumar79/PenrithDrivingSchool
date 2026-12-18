@@ -239,8 +239,8 @@ export default function HomePage() {
             {activePricing.packages.map((pkg, idx) => (
               <div
                 key={pkg.id}
-                className={`price-card ${pkg.popular ? 'is-popular' : ''}`}
-                style={{ animationDelay: `${idx * 60}ms` }}
+                className={`price-card reveal ${pkg.popular ? 'is-popular' : ''}`}
+                style={{ transitionDelay: `${idx * 85}ms` }}
               >
                 {pkg.popular && <span className="popular-badge">Most Popular</span>}
                 <div className="price-card-top">
@@ -386,8 +386,12 @@ export default function HomePage() {
           </div>
 
           <div className="instructors-grid">
-            {INSTRUCTORS.map((inst) => (
-              <TiltCard key={inst.id} className={`instructor-3d ${inst.accent}`}>
+            {INSTRUCTORS.map((inst, i) => (
+              <TiltCard
+                key={inst.id}
+                className={`instructor-3d reveal ${inst.accent}`}
+                style={{ transitionDelay: `${i * 120}ms` }}
+              >
                 <div className="instructor-photo-wrap">
                   <img src={inst.image} alt={`${inst.name} — ${inst.role}`} loading="lazy" />
                   <span className="instructor-role-pill">{inst.role}</span>
@@ -494,7 +498,8 @@ export default function HomePage() {
                   <button
                     type="button"
                     key={item.src}
-                    className={`bento-tile ${idx === 0 ? 'bento-wide' : ''}`}
+                    className={`bento-tile reveal ${idx === 0 ? 'bento-wide' : ''}`}
+                    style={{ transitionDelay: `${idx * 90}ms` }}
                     onClick={() => setLightboxItem(item)}
                   >
                     <img src={item.src} alt={item.title} loading="lazy" />

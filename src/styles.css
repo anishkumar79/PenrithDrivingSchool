@@ -863,7 +863,6 @@ textarea {
   display: flex;
   flex-direction: column;
   transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease, border-color 0.25s ease;
-  animation: fadeUp 0.4s var(--ease-out) both;
 }
 
 .price-card:hover {
@@ -2877,4 +2876,122 @@ textarea {
   place-items: center;
   cursor: pointer;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   DYNAMIC CARD ANIMATIONS & AMBIENT MOTION
+   ========================================================================== */
+@keyframes cardShimmerBg {
+  0%,
+  100% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 0% 0%;
+  }
+}
+
+@keyframes cardFloatSubtle {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes badgeGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 208, 0, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(255, 208, 0, 0);
+  }
+}
+
+/* Shimmer & subtle float on Popular Card */
+.price-card.is-popular {
+  background: linear-gradient(120deg, #07090f 25%, #161f33 50%, #07090f 75%);
+  background-size: 220% 100%;
+  animation: cardShimmerBg 6s ease-in-out infinite;
+}
+
+.price-card.is-popular.is-visible {
+  animation: cardShimmerBg 6s ease-in-out infinite, cardFloatSubtle 4.8s ease-in-out 0.7s infinite;
+}
+
+.price-card.is-popular:hover {
+  animation-play-state: paused;
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 28px 60px -16px rgba(255, 208, 0, 0.32);
+}
+
+.popular-badge {
+  animation: badgeGlow 2.4s ease-in-out infinite;
+}
+
+/* Interactive glow & lift on Pricing, Review, Journey, Info & Feature cards */
+.price-card,
+.review-card,
+.journey-card,
+.info-card,
+.feature-pill,
+.qc-card {
+  position: relative;
+  transition: transform 0.36s var(--ease-out), box-shadow 0.36s ease,
+    border-color 0.3s ease, opacity 0.65s var(--ease-out);
+}
+
+.price-card:not(.is-popular):hover {
+  transform: translateY(-8px) scale(1.015);
+  border-color: var(--gold);
+  box-shadow: 0 22px 44px -16px rgba(11, 16, 28, 0.22);
+}
+
+.review-card:hover {
+  transform: translateY(-8px) scale(1.015);
+  box-shadow: 0 24px 48px -16px rgba(11, 16, 28, 0.2);
+}
+
+.review-card:hover .stars-row {
+  transform: scale(1.08);
+  display: inline-block;
+  transition: transform 0.25s var(--ease-out);
+}
+
+.journey-card:hover .journey-num {
+  transform: rotate(-8deg) scale(1.12);
+  box-shadow: 0 10px 24px rgba(255, 208, 0, 0.4);
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.feature-pill:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
+}
+
+.feature-pill:hover .fp-icon {
+  transform: scale(1.2) rotate(-6deg);
+  transition: transform 0.28s var(--ease-out);
+}
+
+.info-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55);
+}
+
+.metric-item {
+  transition: background-color 0.25s ease;
+}
+
+.metric-item:hover {
+  background: rgba(255, 208, 0, 0.08);
+}
+
+.metric-item:hover .metric-num {
+  transform: scale(1.06);
+  transition: transform 0.25s var(--ease-out);
 }
