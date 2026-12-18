@@ -35,18 +35,27 @@ function HomePage() {
     );
     document.querySelectorAll('.rv').forEach((e) => io.observe(e));
 
+    let rafId;
     if (!window.matchMedia('(prefers-reduced-motion:reduce)').matches) {
-      document.querySelectorAll('[data-n]').forEach((e) => {
-        let i = 0;
-        const n = +e.dataset.n;
-        const t = setInterval(() => {
-          e.textContent = ++i;
-          if (i >= n) clearInterval(t);
-        }, 900 / n);
-      });
+      const els = Array.from(document.querySelectorAll('[data-n]'));
+      const targets = els.map((e) => +e.dataset.n);
+      const start = performance.now();
+      const duration = 900;
+      const tick = (now) => {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        els.forEach((e, idx) => {
+          e.textContent = Math.round(targets[idx] * eased);
+        });
+        if (progress < 1) rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
     }
 
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleSubmit = (e) => {
