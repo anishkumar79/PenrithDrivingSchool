@@ -12,7 +12,7 @@ export default function LessonsPage() {
         <div className="container">
           <span className="eyebrow eyebrow-gold">Driving Lessons &bull; Penrith NSW</span>
           <h1 className="page-hero-title">
-            Lessons built for <span className="text-gold">safe driving</span>
+            Lessons built for <em>safe driving</em>
           </h1>
           <p className="page-hero-sub">
             Automatic, manual, pre-test assessments, and multi-lesson packages in modern

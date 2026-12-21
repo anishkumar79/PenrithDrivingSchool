@@ -19,7 +19,7 @@ export function useScrollReveal(deps = []) {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -36px 0px' }
     );
 
     els.forEach((el) => io.observe(el));
@@ -56,7 +56,7 @@ export function ScrollProgressBar() {
   return <div className="scroll-progress" ref={barRef} aria-hidden="true" />;
 }
 
-export function AnimatedCounter({ target, suffix = '', duration = 1100 }) {
+export function AnimatedCounter({ target, suffix = '', duration = 1000 }) {
   const [val, setVal] = useState(target);
   const ref = useRef(null);
   const started = useRef(false);
@@ -98,10 +98,9 @@ export function AnimatedCounter({ target, suffix = '', duration = 1100 }) {
   );
 }
 
-export function TiltCard({ children, className = '', style: outerStyle = {}, maxTilt = 7 }) {
+export function TiltCard({ children, className = '', style: outerStyle = {}, maxTilt = 4 }) {
   const cardRef = useRef(null);
   const [tiltStyle, setTiltStyle] = useState({});
-  const [glare, setGlare] = useState({ x: 50, y: 50, opacity: 0 });
 
   const handleMove = (e) => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -113,10 +112,9 @@ export function TiltCard({ children, className = '', style: outerStyle = {}, max
     const rx = (0.5 - py) * maxTilt * 2;
     const ry = (px - 0.5) * maxTilt * 2;
     setTiltStyle({
-      transform: `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`,
-      transition: 'transform 120ms ease-out',
+      transform: `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`,
+      transition: 'transform 160ms ease-out',
     });
-    setGlare({ x: px * 100, y: py * 100, opacity: 1 });
   };
 
   const handleLeave = () => {
@@ -124,7 +122,6 @@ export function TiltCard({ children, className = '', style: outerStyle = {}, max
       transform: 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)',
       transition: 'transform 450ms cubic-bezier(0.22, 1, 0.36, 1)',
     });
-    setGlare((g) => ({ ...g, opacity: 0 }));
   };
 
   return (
@@ -135,14 +132,6 @@ export function TiltCard({ children, className = '', style: outerStyle = {}, max
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
     >
-      <div
-        className="tilt-glare"
-        aria-hidden="true"
-        style={{
-          opacity: glare.opacity,
-          background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, rgba(255,255,255,0.18), transparent 58%)`,
-        }}
-      />
       {children}
     </div>
   );

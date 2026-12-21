@@ -16,7 +16,7 @@ export default function PricesPage() {
         <div className="container">
           <span className="eyebrow eyebrow-gold">GST Included &bull; No Hidden Fees</span>
           <h1 className="page-hero-title">
-            Clear lesson <span className="text-gold">prices</span>
+            Clear lesson <em>prices</em>
           </h1>
           <p className="page-hero-sub">
             Single 60-minute lessons or discounted blocks of 3, 5, and 10 lessons. Valid for 6 months from purchase.

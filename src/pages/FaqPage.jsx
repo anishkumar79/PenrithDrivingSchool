@@ -18,7 +18,7 @@ export default function FaqPage() {
         <div className="container">
           <span className="eyebrow eyebrow-gold">Help Center</span>
           <h1 className="page-hero-title">
-            Frequently asked <span className="text-gold">questions</span>
+            Frequently asked <em>questions</em>
           </h1>
           <p className="page-hero-sub">
             Clear answers about pricing, hours, logbook credits, payments, and test-day car hire.

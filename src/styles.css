@@ -4,7 +4,8 @@
    ========================================================================== */
 
 :root {
-  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-display: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 
   --gold: #ffd000;
@@ -189,11 +190,31 @@ textarea {
 
 .section-title {
   font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 4.4vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.section-title em,
+.hero-title em,
+.page-hero-title em,
+.gallery-header h3 em {
+  font-family: var(--font-serif);
+  font-style: italic;
   font-weight: 400;
-  font-size: clamp(2.3rem, 5.2vw, 4.1rem);
-  line-height: 1.02;
-  letter-spacing: 0.01em;
-  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.theme-dark .section-title em,
+.hero-title em,
+.page-hero-title em {
+  color: var(--gold);
+}
+
+.theme-light .section-title em,
+.theme-light .gallery-header h3 em {
+  color: #b45309;
 }
 
 .section-subtitle {
@@ -322,9 +343,50 @@ textarea {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 14px clamp(14px, 3vw, 28px) 0;
   pointer-events: none;
+}
+
+.top-utility-bar {
+  pointer-events: auto;
+  background: rgba(7, 9, 15, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(248, 250, 252, 0.78);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 7px 0;
+  transition: transform 0.25s var(--ease-out), opacity 0.25s ease;
+}
+
+.top-utility-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top-utility-inner a {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.top-utility-inner a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 760px) {
+  .utility-right {
+    display: none;
+  }
+}
+
+.header-wrap {
+  padding: 12px clamp(14px, 3vw, 28px) 0;
   transition: padding 0.25s var(--ease-out);
+}
+
+.site-header.is-scrolled .header-wrap {
+  padding-top: 8px;
 }
 
 .header-inner {
@@ -480,9 +542,9 @@ textarea {
 
 .mobile-drawer-links a {
   font-family: var(--font-display);
-  font-size: 2rem;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.7rem;
+  letter-spacing: -0.02em;
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   color: rgba(255, 255, 255, 0.8);
@@ -524,11 +586,11 @@ textarea {
    ========================================================================== */
 .hero-section {
   position: relative;
-  min-height: min(100svh, 920px);
+  min-height: min(100svh, 900px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: clamp(132px, 16vh, 175px);
+  padding-top: clamp(160px, 19vh, 200px);
   padding-bottom: 36px;
   overflow: hidden;
 }
@@ -625,11 +687,10 @@ textarea {
 
 .hero-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(3.3rem, 8.2vw, 7.2rem);
-  line-height: 0.96;
-  text-transform: uppercase;
-  letter-spacing: 0.01em;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6.2vw, 5.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
   color: #ffffff;
   margin-bottom: 20px;
   animation: fadeUp 0.72s var(--ease-out) 0.08s both;
@@ -1027,11 +1088,10 @@ textarea {
 
 .row-main h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.7rem, 3.6vw, 2.7rem);
-  text-transform: uppercase;
-  letter-spacing: 0.015em;
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   margin-bottom: 6px;
 }
 
@@ -1325,11 +1385,10 @@ textarea {
 
 .instructor-head h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.85rem;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
-  line-height: 1;
+  font-weight: 800;
+  font-size: 1.65rem;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 .verified-dot {
@@ -1539,10 +1598,10 @@ textarea {
 
 .gallery-header h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.2rem;
-  text-transform: uppercase;
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: 2rem;
+  letter-spacing: -0.025em;
+  line-height: 1.08;
 }
 
 .bento-gallery {
@@ -1649,9 +1708,9 @@ textarea {
 
 .lightbox-caption h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 1.8rem;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.6rem;
+  letter-spacing: -0.02em;
   margin-bottom: 6px;
 }
 
@@ -1738,7 +1797,14 @@ textarea {
 }
 
 .fp-icon {
-  font-size: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--gold-soft);
+  color: var(--gold);
   flex-shrink: 0;
 }
 
@@ -1941,10 +2007,10 @@ textarea {
 
 .booking-form-card h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2rem;
-  text-transform: uppercase;
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   margin-bottom: 6px;
 }
 
@@ -2101,19 +2167,19 @@ textarea {
    SUBPAGES
    ========================================================================== */
 .page-hero {
-  padding: clamp(132px, 16vh, 175px) 0 clamp(56px, 7vw, 84px);
+  padding: clamp(160px, 19vh, 200px) 0 clamp(56px, 7vw, 84px);
   text-align: center;
   border-bottom: 1px solid var(--dark-line);
-  background: radial-gradient(circle at 50% 0%, rgba(255, 208, 0, 0.14), transparent 55%),
+  background: radial-gradient(circle at 50% 0%, rgba(255, 208, 0, 0.12), transparent 55%),
     var(--dark-bg);
 }
 
 .page-hero-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(2.8rem, 6.8vw, 5.2rem);
-  text-transform: uppercase;
-  line-height: 1;
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.5vw, 4.4rem);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
   margin-bottom: 14px;
 }
 
@@ -2247,10 +2313,10 @@ textarea {
 
 .compare-head h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2.5rem;
-  text-transform: uppercase;
-  line-height: 1;
+  font-weight: 800;
+  font-size: 2.1rem;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
 }
 
 .compare-from {
@@ -2357,9 +2423,9 @@ textarea {
 
 .area-group-head h2 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2rem;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
   margin: 10px 0 16px;
 }
 
@@ -2410,9 +2476,9 @@ textarea {
 
 .faq-cta-card h3 {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: 2rem;
-  text-transform: uppercase;
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: -0.02em;
   margin-bottom: 8px;
 }
 
@@ -2451,10 +2517,10 @@ textarea {
 
 .footer-cta-title {
   font-family: var(--font-display);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 3.8vw, 2.8rem);
-  text-transform: uppercase;
-  line-height: 1.05;
+  font-weight: 800;
+  font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 
 .footer-cta-actions {
@@ -2894,60 +2960,8 @@ textarea {
 }
 
 /* ==========================================================================
-   DYNAMIC CARD ANIMATIONS & AMBIENT MOTION
+   RESTRAINED, TACTILE CARD HOVER & SCROLL TRANSITIONS
    ========================================================================== */
-@keyframes cardShimmerBg {
-  0%,
-  100% {
-    background-position: 100% 0%;
-  }
-  50% {
-    background-position: 0% 0%;
-  }
-}
-
-@keyframes cardFloatSubtle {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes badgeGlow {
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 208, 0, 0.45);
-  }
-  50% {
-    box-shadow: 0 0 0 8px rgba(255, 208, 0, 0);
-  }
-}
-
-/* Shimmer & subtle float on Popular Card */
-.price-card.is-popular {
-  background: linear-gradient(120deg, #07090f 25%, #161f33 50%, #07090f 75%);
-  background-size: 220% 100%;
-  animation: cardShimmerBg 6s ease-in-out infinite;
-}
-
-.price-card.is-popular.is-visible {
-  animation: cardShimmerBg 6s ease-in-out infinite, cardFloatSubtle 4.8s ease-in-out 0.7s infinite;
-}
-
-.price-card.is-popular:hover {
-  animation-play-state: paused;
-  transform: translateY(-10px) scale(1.02);
-  box-shadow: 0 28px 60px -16px rgba(255, 208, 0, 0.32);
-}
-
-.popular-badge {
-  animation: badgeGlow 2.4s ease-in-out infinite;
-}
-
-/* Interactive glow & lift on Pricing, Review, Journey, Info & Feature cards */
 .price-card,
 .review-card,
 .journey-card,
@@ -2955,47 +2969,40 @@ textarea {
 .feature-pill,
 .qc-card {
   position: relative;
-  transition: transform 0.36s var(--ease-out), box-shadow 0.36s ease,
-    border-color 0.3s ease, opacity 0.65s var(--ease-out);
+  transition: transform 0.32s var(--ease-out), box-shadow 0.32s ease,
+    border-color 0.28s ease, opacity 0.65s var(--ease-out);
+}
+
+.price-card.is-popular:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 52px -18px rgba(7, 9, 15, 0.62);
 }
 
 .price-card:not(.is-popular):hover {
-  transform: translateY(-8px) scale(1.015);
+  transform: translateY(-6px);
   border-color: var(--gold);
-  box-shadow: 0 22px 44px -16px rgba(11, 16, 28, 0.22);
+  box-shadow: var(--shadow-soft);
 }
 
 .review-card:hover {
-  transform: translateY(-8px) scale(1.015);
-  box-shadow: 0 24px 48px -16px rgba(11, 16, 28, 0.2);
-}
-
-.review-card:hover .stars-row {
-  transform: scale(1.08);
-  display: inline-block;
-  transition: transform 0.25s var(--ease-out);
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-soft);
 }
 
 .journey-card:hover .journey-num {
-  transform: rotate(-8deg) scale(1.12);
-  box-shadow: 0 10px 24px rgba(255, 208, 0, 0.4);
-  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 208, 0, 0.35);
+  transition: transform 0.25s var(--ease-out), box-shadow 0.25s ease;
 }
 
 .feature-pill:hover {
-  transform: translateY(-4px);
+  transform: translateY(-3px);
   border-color: var(--gold);
-  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
-}
-
-.feature-pill:hover .fp-icon {
-  transform: scale(1.2) rotate(-6deg);
-  transition: transform 0.28s var(--ease-out);
 }
 
 .info-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.55);
+  transform: translateY(-5px);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.5);
 }
 
 .metric-item {
@@ -3003,10 +3010,5 @@ textarea {
 }
 
 .metric-item:hover {
-  background: rgba(255, 208, 0, 0.08);
-}
-
-.metric-item:hover .metric-num {
-  transform: scale(1.06);
-  transition: transform 0.25s var(--ease-out);
+  background: rgba(255, 208, 0, 0.06);
 }

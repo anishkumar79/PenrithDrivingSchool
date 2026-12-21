@@ -17,7 +17,7 @@ export default function AreasPage() {
         <div className="container">
           <span className="eyebrow eyebrow-gold">Local Pickup &amp; Test Routes</span>
           <h1 className="page-hero-title">
-            Lesson <span className="text-gold">areas</span>
+            Lesson <em>areas</em>
           </h1>
           <p className="page-hero-sub">
             Serving Penrith and 21 neighbouring core suburbs with pickup and drop-off.

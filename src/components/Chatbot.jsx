@@ -12,7 +12,7 @@ const QUICK_REPLIES = [
 const INITIAL_MESSAGES = [
   {
     from: 'bot',
-    text: 'G’day! 👋 Welcome to Penrith Driving School. Ask me about Auto/Manual pricing, Geoff & Marina, 3-for-1 logbook hours, suburbs, or booking.',
+    text: 'Hi there. Welcome to Penrith Driving School — ask about lesson prices, automatic or manual cars, 3-for-1 logbook hours, pickup suburbs, or how to contact Geoff and Marina.',
   },
 ];
 
@@ -86,7 +86,7 @@ export default function Chatbot() {
               <div>
                 <strong>Penrith Driving School</strong>
                 <span className="chat-status">
-                  <i className="status-dot" /> Online now • Replies in seconds
+                  <i className="status-dot" /> Quick answers &bull; Penrith NSW
                 </span>
               </div>
             </div>
