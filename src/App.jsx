@@ -10,6 +10,7 @@ import LessonsPage from './pages/LessonsPage';
 import PricesPage from './pages/PricesPage';
 import AreasPage from './pages/AreasPage';
 import FaqPage from './pages/FaqPage';
+import TechnologyPartnerPage from './pages/TechnologyPartnerPage';
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -42,6 +43,7 @@ export default function App() {
         <Route path="/areas" element={<AreasPage />} />
         <Route path="/prices" element={<PricesPage />} />
         <Route path="/faq" element={<FaqPage />} />
+        <Route path="/technology-partner" element={<TechnologyPartnerPage />} />
         <Route path="*" element={<HomePage />} />
       </Routes>
 

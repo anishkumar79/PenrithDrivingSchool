@@ -1,5 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { EMAIL_ADDRESS } from '../data/schoolData';
+import { SITE_CONFIG } from '../config/siteConfig';
+
+const AI_AVATAR_SRC = '/partners/jobgen/jenny-front.webp';
 
 const QUICK_REPLIES = [
   'Prices & packages',
@@ -9,53 +11,54 @@ const QUICK_REPLIES = [
   'Book / Contact',
 ];
 
-const INITIAL_MESSAGES = [
-  {
-    from: 'bot',
-    text: 'Hi there. Welcome to Penrith Driving School — ask about lesson prices, automatic or manual cars, 3-for-1 logbook hours, pickup suburbs, or how to contact Geoff and Marina.',
-  },
-];
-
 function getBotReply(input) {
   const q = input.toLowerCase();
+  const { brand, contact, instructors, coreSuburbs } = SITE_CONFIG;
+  const [primaryInst, secondaryInst] = instructors;
 
-  if (q.includes('price') || q.includes('cost') || q.includes('package') || q.includes('pack') || q.includes('how much') || q.includes('gst')) {
-    return 'All prices include GST:\n• Automatic: $85 (1hr) • $252 (3) • $415 (5) • $830 (10)\n• Manual: $90 (1hr) • $267 (3) • $440 (5) • $880 (10)\n• Pre-test lessons from $100 (auto) / $105 (manual). Packages are valid 6 months.';
+  if (q.includes('price') || q.includes('cost') || q.includes('package') || q.includes('pack') || q.includes('how much') || q.includes('tax') || q.includes('gst')) {
+    return 'Sample prices (tax included):\n• Automatic: $85 (1hr) • $252 (3) • $415 (5) • $830 (10)\n• Manual: $90 (1hr) • $267 (3) • $440 (5) • $880 (10)\n• Pre-test lessons from $100 (auto) / $105 (manual). Packages are valid 6 months.';
   }
   if (q.includes('logbook') || q.includes('3-for-1') || q.includes('3 for 1') || q.includes('under 25')) {
-    return 'If you are under 25, every 1-hour structured lesson counts as 3 hours in your NSW learner logbook (up to 10 lesson hours = 30 logbook hours). Conditions apply!';
+    return 'Under the sample 3-for-1 logbook rule, every 1-hour structured lesson with a certified instructor can count as 3 logbook hours (up to 10 lesson hours = 30 logbook hours).';
   }
-  if (q.includes('geoff') || q.includes('marina') || q.includes('instructor') || q.includes('female') || q.includes('male')) {
-    return '• Geoff (Auto & Manual, licensed mechanic): 0426 446 955\n• Marina (Automatic, 36 yrs licence): 0433 377 173\nTip: Texting works best between lessons!';
+  if (q.includes('daniel') || q.includes('claire') || q.includes('instructor') || q.includes('female') || q.includes('male')) {
+    return `• ${primaryInst.name} (${primaryInst.role}): ${primaryInst.phone}\n• ${secondaryInst.name} (${secondaryInst.role}): ${secondaryInst.phone}\n(Demo Mode: Placeholder instructor profiles shown.)`;
   }
   if (q.includes('auto') || q.includes('manual') || q.includes('lesson') || q.includes('car')) {
-    return 'We teach both Automatic (Geoff or Marina) and Manual (Geoff) in modern dual-controlled 5-star safety rated cars. 60, 90, and 120 minute sessions are available.';
+    return `We showcase both Automatic (${primaryInst.shortName} or ${secondaryInst.shortName}) and Manual (${primaryInst.shortName}) in dual-controlled 5-star safety rated cars. 60, 90, and 120 minute sessions are available.`;
   }
-  if (q.includes('suburb') || q.includes('area') || q.includes('where') || q.includes('penrith') || q.includes('location') || q.includes('pickup')) {
-    return 'We cover 22 core suburbs including Penrith, South Penrith, Glenmore Park, Jordan Springs, Cranebrook, Emu Plains, Kingswood, Caddens, and Werrington. Outside areas can meet at Penrith Station or Jamison Park.';
+  if (q.includes('suburb') || q.includes('area') || q.includes('where') || q.includes('location') || q.includes('pickup')) {
+    return `Sample coverage includes ${coreSuburbs.length} core ${brand.region} suburbs such as ${coreSuburbs.slice(0, 5).join(', ')}. Outside areas can meet at ${contact.meetingPoints}.`;
   }
   if (q.includes('hour') || q.includes('when') || q.includes('open') || q.includes('weekend') || q.includes('sunday')) {
-    return 'Lessons run Mon–Fri 7 am to 6 pm, and weekends 7 am to 1 pm. Outside these hours may attract a surcharge.';
+    return `Sample hours: ${contact.hours.weekdays}, and ${contact.hours.weekends}. Lessons outside standard hours may attract a surcharge.`;
   }
-  if (q.includes('test') || q.includes('rms') || q.includes('service nsw') || q.includes('licence') || q.includes('license')) {
-    return 'Yes! We run pre-test lessons and mock assessments built on Transport for NSW criteria. Dual-controlled car hire for test day may be available (conditions apply).';
+  if (q.includes('test') || q.includes('licence') || q.includes('license')) {
+    return 'Yes! Pre-test lessons and mock assessments are aligned with official licensing test criteria. Training car hire for test day is also featured (demo conditions apply).';
   }
   if (q.includes('book') || q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('call') || q.includes('sms')) {
-    return `You can submit an enquiry in the Book section on our Home page, email ${EMAIL_ADDRESS}, or text Geoff (0426 446 955) / Marina (0433 377 173).`;
+    return `In Demo Mode, use the Enquiry section on the Home page to preview a booking summary, or reference ${contact.email} and ${contact.primaryPhone}.`;
   }
-  if (q.includes('gift') || q.includes('voucher') || q.includes('pay') || q.includes('paypal')) {
-    return 'Yes, gift certificates are available! Lessons are prepaid. Bank transfer, EFTPOS, or card over the phone avoid extra fees (PayPal attracts processing fees).';
+  if (q.includes('gift') || q.includes('voucher') || q.includes('pay')) {
+    return 'Gift certificates and prepaid lesson blocks are featured in the pricing demo. No real payments are processed in Demo Mode.';
   }
-  if (q.includes('hi') || q.includes('hello') || q.includes('hey') || q.includes('gday')) {
-    return 'Hello! What would you like to know about driving lessons in Penrith?';
+  if (q.includes('hi') || q.includes('hello') || q.includes('hey')) {
+    return `Hello! Welcome to the ${brand.name} demo. What would you like to explore?`;
   }
-  return `Thanks for asking! For exact availability or custom bookings, text Geoff (0426 446 955), Marina (0433 377 173), or email ${EMAIL_ADDRESS}.`;
+  return `Thanks for testing the demo assistant! Try asking about lesson prices, logbook hours, ${brand.region} suburbs, or use the enquiry form on the Home page.`;
 }
 
 export default function Chatbot() {
+  const { brand, demoMode } = SITE_CONFIG;
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
-  const [messages, setMessages] = useState(INITIAL_MESSAGES);
+  const [messages, setMessages] = useState([
+    {
+      from: 'bot',
+      text: `Hi there! I'm your ${brand.name} AI Assistant (${demoMode.badge}) — ask about sample lesson prices, automatic or manual cars, 3-for-1 logbook hours, pickup suburbs, or demo booking options.`,
+    },
+  ]);
   const [input, setInput] = useState('');
   const endRef = useRef(null);
 
@@ -79,14 +82,16 @@ export default function Chatbot() {
   return (
     <div className="chatbot">
       {open && (
-        <div className="chat-window" role="dialog" aria-label="Penrith Driving School Chat">
+        <div className="chat-window" role="dialog" aria-label={`${brand.name} AI Assistant`}>
           <div className="chat-head">
             <div className="chat-head-left">
-              <span className="chat-avatar" aria-hidden="true">L</span>
+              <span className="chat-avatar">
+                <img src={AI_AVATAR_SRC} alt={`${brand.name} AI Assistant`} />
+              </span>
               <div>
-                <strong>Penrith Driving School</strong>
+                <strong>{brand.name} AI</strong>
                 <span className="chat-status">
-                  <i className="status-dot" /> Quick answers &bull; Penrith NSW
+                  <i className="status-dot" /> Demo assistant &bull; {brand.region}
                 </span>
               </div>
             </div>
@@ -147,11 +152,24 @@ export default function Chatbot() {
         </div>
       )}
 
+      {!open && (
+        <button
+          type="button"
+          className="chat-callout"
+          onClick={() => setOpen(true)}
+          aria-label="Open AI chat assistant"
+        >
+          <span className="status-dot" aria-hidden="true" />
+          <span className="chat-callout-title">Ask me!</span>
+          <span className="chat-callout-sub">Prices &amp; Lessons</span>
+        </button>
+      )}
+
       <button
         type="button"
-        className={`chat-fab ${open ? 'is-open' : ''}`}
+        className={`chat-fab ${open ? 'is-open' : 'has-avatar'}`}
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
+        aria-label={open ? 'Close chat assistant' : 'Open AI chat assistant'}
       >
         {!open && <span className="chat-fab-ring" aria-hidden="true" />}
         {!open && <span className="chat-fab-ring ring-2" aria-hidden="true" />}
@@ -161,9 +179,12 @@ export default function Chatbot() {
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         ) : (
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
+          <>
+            <span className="chat-fab-avatar-wrap">
+              <img src={AI_AVATAR_SRC} alt="AI Receptionist Assistant" className="chat-fab-avatar" />
+            </span>
+            <span className="chat-fab-badge" aria-hidden="true">1</span>
+          </>
         )}
       </button>
     </div>

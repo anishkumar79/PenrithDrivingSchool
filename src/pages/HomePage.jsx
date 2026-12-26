@@ -1,41 +1,36 @@
 import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  CORE_SUBURBS,
-  EMAIL_ADDRESS,
-  EXTENDED_SUBURBS,
-  FACEBOOK_REVIEWS_URL,
-  FAQS,
-  GALLERY,
-  GOOGLE_MAPS_URL,
-  INSTRUCTORS,
-  LESSON_CATEGORIES,
-  PRICING,
-  REVIEWS_HIGHLIGHTS,
-} from '../data/schoolData';
+import { SITE_CONFIG } from '../config/siteConfig';
 import {
   AnimatedCounter,
   TiltCard,
   useScrollReveal,
 } from '../components/MotionPrimitives';
 
-const MARQUEE_ITEMS = [
-  'AUTOMATIC LESSONS',
-  'MANUAL LESSONS',
-  'DUAL CONTROLS',
-  'PRE-TEST ASSESSMENTS',
-  '3-FOR-1 LOGBOOK HOURS',
-  'MALE & FEMALE INSTRUCTORS',
-  '7 DAYS A WEEK',
-  '4.8★ GOOGLE RATED',
-];
-
 export default function HomePage() {
+  const {
+    brand,
+    demoMode,
+    contact,
+    authority,
+    hero,
+    marqueeItems,
+    instructors,
+    lessonCategories,
+    pricing,
+    gallery,
+    coreSuburbs,
+    extendedSuburbs,
+    reviews,
+    faqs,
+  } = SITE_CONFIG;
+
   const [transmission, setTransmission] = useState('auto');
   const [logbookLessons, setLogbookLessons] = useState(5);
   const [suburbQuery, setSuburbQuery] = useState('');
   const [lightboxItem, setLightboxItem] = useState(null);
   const [submitted, setSubmitted] = useState(false);
+  const [demoNotice, setDemoNotice] = useState('');
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -47,7 +42,7 @@ export default function HomePage() {
 
   useScrollReveal([transmission]);
 
-  const activePricing = PRICING[transmission];
+  const activePricing = pricing[transmission];
   const logbookCredit = logbookLessons * 3;
   const logbookPct = Math.round((logbookCredit / 120) * 100);
 
@@ -55,17 +50,17 @@ export default function HomePage() {
     const q = suburbQuery.trim().toLowerCase();
     if (!q) {
       return {
-        core: CORE_SUBURBS,
-        extended: EXTENDED_SUBURBS.slice(0, 6),
+        core: coreSuburbs,
+        extended: extendedSuburbs.slice(0, 6),
         exactStatus: null,
       };
     }
-    const core = CORE_SUBURBS.filter((s) => s.toLowerCase().includes(q));
-    const extended = EXTENDED_SUBURBS.filter((s) => s.toLowerCase().includes(q));
+    const core = coreSuburbs.filter((s) => s.toLowerCase().includes(q));
+    const extended = extendedSuburbs.filter((s) => s.toLowerCase().includes(q));
     const exactStatus =
       core.length > 0 ? 'core' : extended.length > 0 ? 'extended' : 'none';
     return { core, extended, exactStatus };
-  }, [suburbQuery]);
+  }, [suburbQuery, coreSuburbs, extendedSuburbs]);
 
   const handleSelectPackage = (pkg) => {
     setForm((prev) => ({
@@ -79,8 +74,8 @@ export default function HomePage() {
 
   const buildSummaryText = () =>
     [
-      `Name: ${form.name}`,
-      `Phone: ${form.phone}`,
+      `Name: ${form.name || 'Sample Learner'}`,
+      `Phone: ${form.phone || '(555) 010-0000'}`,
       `Transmission: ${form.car}`,
       `Package: ${form.pack}`,
       form.suburb ? `Suburb: ${form.suburb}` : null,
@@ -92,13 +87,20 @@ export default function HomePage() {
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    const body = buildSummaryText();
-    window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
-      `Lesson Enquiry — ${form.car}`
-    )}&body=${encodeURIComponent(body)}`;
+    setDemoNotice(demoMode.enquiryNotice);
   };
 
-  const targetSmsPhone = '0426446955';
+  const handleDemoContactClick = (instructorName, mode) => {
+    setForm((prev) => ({
+      ...prev,
+      message: prev.message || `Demo enquiry for ${instructorName} (${mode})`,
+    }));
+    setDemoNotice(
+      `Demo Mode: ${mode} action for ${instructorName} is simulated. Fill out the form below to preview an enquiry.`
+    );
+    const el = document.getElementById('book');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
     <main className="page-home">
@@ -106,12 +108,12 @@ export default function HomePage() {
       <section className="hero-section theme-dark">
         <div className="hero-media">
           <video
-            src="/assets/hero.mp4"
+            src={hero.videoSrc}
             autoPlay
             muted
             loop
             playsInline
-            poster="/assets/IMG_8616-1.webp"
+            poster={hero.posterSrc}
             onError={(e) => e.currentTarget.remove()}
           />
           <div className="hero-scrim" aria-hidden="true" />
@@ -119,18 +121,13 @@ export default function HomePage() {
 
         <div className="container hero-content">
           <div className="hero-copy">
-            <div className="hero-eyebrow">
-              Penrith &amp; Surrounding Suburbs &bull; 4.8★ Google Rated
-            </div>
+            <div className="hero-eyebrow">{hero.eyebrow}</div>
 
             <h1 className="hero-title">
-              Learning to drive, <em>done right.</em>
+              {hero.titleLead} <em>{hero.titleEmphasis}</em>
             </h1>
 
-            <p className="hero-subtitle">
-              Automatic and manual lessons in dual-controlled cars with Geoff and Marina — calm,
-              unhurried instruction focused on safe driving for life, not just passing a test.
-            </p>
+            <p className="hero-subtitle">{hero.subtitle}</p>
 
             <div className="hero-ctas">
               <a href="#book" className="btn btn-gold btn-lg">
@@ -143,39 +140,30 @@ export default function HomePage() {
             </div>
 
             <div className="hero-instructor-chips">
-              <a href="tel:0426446955" className="mini-chip">
-                <img src="/assets/geoff.jpg" alt="" />
-                <span>
-                  <b>Geoff</b> &bull; Auto &amp; Manual &bull; 0426 446 955
-                </span>
-              </a>
-              <a href="tel:0433377173" className="mini-chip">
-                <img src="/assets/marina.jpg" alt="" />
-                <span>
-                  <b>Marina</b> &bull; Automatic &bull; 0433 377 173
-                </span>
-              </a>
+              {instructors.map((inst) => (
+                <a
+                  key={inst.id}
+                  href="#instructors"
+                  className="mini-chip"
+                  title={demoMode.contactNotice}
+                >
+                  <img src={inst.image} alt="" />
+                  <span>
+                    <b>{inst.shortName}</b> &bull; {inst.role} &bull; {inst.phone}
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
 
         <div className="container hero-metrics-bar">
-          <div className="metric-item">
-            <AnimatedCounter target={60} suffix="+" />
-            <span>Years combined driving experience</span>
-          </div>
-          <div className="metric-item">
-            <AnimatedCounter target={7} suffix=" days" />
-            <span>Monday to Sunday availability</span>
-          </div>
-          <div className="metric-item">
-            <AnimatedCounter target={3} suffix="-for-1" />
-            <span>NSW logbook hours (conditions apply)</span>
-          </div>
-          <div className="metric-item">
-            <AnimatedCounter target={5} suffix="★" />
-            <span>Safety rated dual-control cars</span>
-          </div>
+          {hero.metrics.map((metric) => (
+            <div className="metric-item" key={metric.label}>
+              <AnimatedCounter target={metric.target} suffix={metric.suffix} />
+              <span>{metric.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -184,7 +172,7 @@ export default function HomePage() {
         <div className="marquee-track">
           {[0, 1].map((dup) => (
             <div className="marquee-group" key={dup}>
-              {MARQUEE_ITEMS.map((item) => (
+              {marqueeItems.map((item) => (
                 <span key={`${dup}-${item}`} className="marquee-item">
                   {item} <i className="marquee-sep">&bull;</i>
                 </span>
@@ -199,7 +187,7 @@ export default function HomePage() {
         <div className="container">
           <div className="section-head split-head reveal">
             <div>
-              <span className="eyebrow">All Prices Include GST</span>
+              <span className="eyebrow">Sample Rates &bull; Tax Included</span>
               <h2 className="section-title">
                 Straightforward <em>lesson prices</em>
               </h2>
@@ -259,8 +247,8 @@ export default function HomePage() {
                 </div>
                 <ul className="price-features">
                   <li>Dual-controlled 5★ safety car</li>
-                  <li>Local pickup across 22 Penrith suburbs</li>
-                  <li>{pkg.save > 0 ? 'Valid 6 months from purchase' : 'GST included — no hidden fees'}</li>
+                  <li>Local pickup across {coreSuburbs.length} {brand.region} suburbs</li>
+                  <li>{pkg.save > 0 ? 'Valid 6 months from purchase' : 'Tax included — no hidden fees'}</li>
                 </ul>
                 <button
                   type="button"
@@ -275,10 +263,10 @@ export default function HomePage() {
 
           <div className="section-foot-note reveal">
             <span>
-              Lessons &amp; blocks are prepaid before booking. Bank transfer, EFTPOS &amp; phone card avoid extra fees.
+              Demo pricing shown. Lessons &amp; blocks in a live site can use bank transfer, card, or invoice booking.
             </span>
             <Link to="/prices" className="text-link">
-              Full price list &amp; payment notes →
+              Full price list &amp; package notes →
             </Link>
           </div>
         </div>
@@ -295,7 +283,7 @@ export default function HomePage() {
           </div>
 
           <div className="editorial-rows">
-            {LESSON_CATEGORIES.map((cat) => (
+            {lessonCategories.map((cat) => (
               <Link to={cat.link} key={cat.id} className="editorial-row reveal">
                 <span className="row-num">{cat.num}</span>
                 <div className="row-main">
@@ -315,47 +303,44 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 4. LIGHT — Google Reviews */}
+      {/* 4. LIGHT — Sample Reviews */}
       <section className="section theme-light" id="reviews">
         <div className="container">
           <div className="reviews-banner reveal">
             <div className="rating-score-block">
-              <div className="rating-big">4.8</div>
+              <div className="rating-big">{brand.ratingScore}</div>
               <div>
-                <div className="stars-row" aria-label="4.8 out of 5 stars">
+                <div className="stars-row" aria-label={`${brand.ratingScore} out of 5 stars`}>
                   ★★★★★
                 </div>
-                <p>Google Maps &bull; Penrith NSW</p>
+                <p>{brand.ratingSourceLabel}</p>
               </div>
             </div>
             <div className="reviews-banner-copy">
-              <span className="eyebrow">Local Reputation</span>
+              <span className="eyebrow">Sample Testimonials</span>
               <h2 className="section-title">
-                What Penrith families <em>say about us</em>
+                What local families <em>say about us</em>
               </h2>
             </div>
             <div className="reviews-banner-actions">
-              <a
-                href={GOOGLE_MAPS_URL}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() =>
+                  setDemoNotice(demoMode.externalLinkNotice)
+                }
                 className="btn btn-gold"
+                title={demoMode.externalLinkNotice}
               >
-                Read Google Reviews →
-              </a>
-              <a
-                href={FACEBOOK_REVIEWS_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-outline-dark"
-              >
-                Facebook Reviews
+                Sample Reviews (Demo)
+              </button>
+              <a href="#book" className="btn btn-outline-dark">
+                Enquire Now
               </a>
             </div>
           </div>
 
           <div className="reviews-grid">
-            {REVIEWS_HIGHLIGHTS.map((r, i) => (
+            {reviews.map((r, i) => (
               <article
                 key={r.id}
                 className="review-card reveal"
@@ -380,17 +365,17 @@ export default function HomePage() {
       <section className="section theme-dark" id="instructors">
         <div className="container">
           <div className="section-head reveal">
-            <span className="eyebrow eyebrow-gold">Local Instructors &bull; Male &amp; Female</span>
+            <span className="eyebrow eyebrow-gold">Sample Instructors &bull; Male &amp; Female</span>
             <h2 className="section-title">
-              Meet Geoff <em>&amp; Marina</em>
+              Meet Daniel <em>&amp; Claire</em>
             </h2>
             <p className="section-subtitle">
-              We don’t answer phone calls while teaching — that time belongs to the student in the car. Send a text and we’ll reply between lessons.
+              Instructors keep full focus on the student during lessons — sample call and text actions below demonstrate the booking workflow.
             </p>
           </div>
 
           <div className="instructors-grid">
-            {INSTRUCTORS.map((inst, i) => (
+            {instructors.map((inst, i) => (
               <TiltCard
                 key={inst.id}
                 className={`instructor-3d reveal ${inst.accent}`}
@@ -403,7 +388,7 @@ export default function HomePage() {
                 <div className="instructor-body">
                   <div className="instructor-head">
                     <h3>{inst.name}</h3>
-                    <span className="verified-dot">RMS Accredited</span>
+                    <span className="verified-dot">{authority.accreditationLabel}</span>
                   </div>
                   <p className="instructor-bio">{inst.bio}</p>
                   <div className="instructor-tags">
@@ -412,17 +397,21 @@ export default function HomePage() {
                     ))}
                   </div>
                   <div className="instructor-actions">
-                    <a href={`tel:${inst.tel}`} className="btn btn-gold">
-                      Call {inst.phone}
-                    </a>
-                    <a
-                      href={`sms:${inst.tel}?body=${encodeURIComponent(
-                        `Hi ${inst.name}, I'd like to ask about driving lessons.`
-                      )}`}
+                    <button
+                      type="button"
+                      onClick={() => handleDemoContactClick(inst.shortName, 'Call')}
+                      className="btn btn-gold"
+                      title={demoMode.contactNotice}
+                    >
+                      Demo {inst.phone}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDemoContactClick(inst.shortName, 'Message')}
                       className="btn btn-outline-light"
                     >
-                      Text {inst.name}
-                    </a>
+                      Enquire with {inst.shortName}
+                    </button>
                   </div>
                 </div>
               </TiltCard>
@@ -436,13 +425,13 @@ export default function HomePage() {
         <div className="container">
           <div className="calc-gallery-split">
             <div className="calc-panel reveal">
-              <span className="eyebrow">Under-25 Learner Drivers</span>
+              <span className="eyebrow">Learner Driver Calculator</span>
               <h2 className="section-title">
                 3-for-1 logbook <em>hours</em>
               </h2>
               <p className="calc-desc">
-                If you are under 25, every 1-hour structured lesson with an accredited instructor
-                counts as <strong>3 hours</strong> in your NSW logbook (up to 10 lesson hours = 30
+                In participating regions, every 1-hour structured lesson with a certified instructor
+                can count as <strong>3 hours</strong> in a learner logbook (up to 10 lesson hours = 30
                 logbook hours).
               </p>
 
@@ -482,25 +471,25 @@ export default function HomePage() {
 
               <div className="progress-meter">
                 <div className="progress-meta">
-                  <span>Toward 120-hour NSW logbook target</span>
+                  <span>Toward 120-hour sample logbook target</span>
                   <b>{logbookPct}%</b>
                 </div>
                 <div className="progress-track">
                   <div className="progress-fill" style={{ width: `${logbookPct}%` }} />
                 </div>
               </div>
-              <p className="calc-fineprint">*Conditions apply under Transport for NSW logbook rules.</p>
+              <p className="calc-fineprint">*Sample rules shown for demonstration; regional eligibility varies.</p>
             </div>
 
             <div className="gallery-panel reveal">
               <div className="gallery-header">
-                <span className="eyebrow">Our Vehicles &amp; Training</span>
+                <span className="eyebrow">Training Vehicles &amp; Lessons</span>
                 <h3>
                   On the road <em>with us</em>
                 </h3>
               </div>
               <div className="bento-gallery">
-                {GALLERY.map((item, idx) => (
+                {gallery.map((item, idx) => (
                   <button
                     type="button"
                     key={item.src}
@@ -535,8 +524,8 @@ export default function HomePage() {
             {[
               {
                 num: '01',
-                title: 'Send a text or enquiry',
-                desc: 'Let us know whether you want automatic or manual, your suburb, and the times that suit. We reply between lessons.',
+                title: 'Send an enquiry or message',
+                desc: 'Let us know whether you want automatic or manual, your suburb, and the times that suit your schedule.',
               },
               {
                 num: '02',
@@ -546,7 +535,7 @@ export default function HomePage() {
               {
                 num: '03',
                 title: 'Sit your test prepared',
-                desc: 'Practise pre-test assessments aligned with Service NSW criteria, with our dual-controlled car available for test day (conditions apply).',
+                desc: `Practise pre-test assessments aligned with ${authority.testingAgency} criteria, with a dual-controlled car option for test day.`,
               },
             ].map((step, i) => (
               <div
@@ -581,8 +570,8 @@ export default function HomePage() {
                 </svg>
               </span>
               <div>
-                <b>Mechanic maintained</b>
-                <small>Geoff is a licensed motor mechanic</small>
+                <b>Regularly inspected</b>
+                <small>Maintained to high safety standards</small>
               </div>
             </div>
             <div className="feature-pill">
@@ -618,12 +607,12 @@ export default function HomePage() {
       <section className="section theme-light" id="areas">
         <div className="container">
           <div className="section-head reveal">
-            <span className="eyebrow">Local Pickup Coverage</span>
+            <span className="eyebrow">Sample Pickup Coverage</span>
             <h2 className="section-title">
               Where we <em>teach</em>
             </h2>
             <p className="section-subtitle">
-              Standard pickup across 22 Penrith suburbs. Living further out? Meet us at Penrith Station or Jamison Park.
+              Standard pickup across {coreSuburbs.length} sample {brand.region} suburbs. Living further out? Meet at {contact.meetingPoints}.
             </p>
           </div>
 
@@ -635,7 +624,7 @@ export default function HomePage() {
               </svg>
               <input
                 type="search"
-                placeholder="Type your suburb (e.g. Jordan Springs, St Clair, Emu Plains)..."
+                placeholder="Type a sample suburb (e.g. Oakridge, Riverdale, Cedar Park)..."
                 value={suburbQuery}
                 onChange={(e) => setSuburbQuery(e.target.value)}
                 aria-label="Search suburbs"
@@ -654,17 +643,17 @@ export default function HomePage() {
 
             {suburbResults.exactStatus === 'core' && (
               <div className="status-banner is-ok">
-                Standard local pickup is available in this suburb.
+                Standard local pickup is available in this sample suburb.
               </div>
             )}
             {suburbResults.exactStatus === 'extended' && (
               <div className="status-banner is-warn">
-                Outside our normal pickup area — an extra fee applies, or meet us at Penrith Station / Jamison Park.
+                Extended coverage zone — an extra travel fee applies in this demo, or meet at {contact.meetingPoints}.
               </div>
             )}
             {suburbResults.exactStatus === 'none' && (
               <div className="status-banner is-info">
-                Not listed? Contact us or meet us at Penrith Station or Jamison Park to start your lesson.
+                Not listed in sample data — enquire online or meet at {contact.meetingPoints}.
               </div>
             )}
 
@@ -695,51 +684,61 @@ export default function HomePage() {
         <div className="container">
           <div className="booking-split">
             <div className="booking-info reveal">
-              <span className="eyebrow eyebrow-gold">Get In Touch</span>
+              <span className="eyebrow eyebrow-gold">Demo Enquiry Workflow</span>
               <h2 className="section-title">
                 Ask about a <em>lesson</em>
               </h2>
               <p className="booking-desc">
-                An online enquiry is not a confirmed booking — we’ll get back to you to discuss what
-                you need and agree on a time.
+                This interactive enquiry form demonstrates booking requests using sample data. No
+                real booking, email, SMS, or payment is processed in Demo Mode.
               </p>
 
               <div className="quick-contact-cards">
-                <a href="tel:0426446955" className="qc-card">
-                  <span>Geoff &bull; Auto &amp; Manual</span>
-                  <strong>0426 446 955</strong>
-                </a>
-                <a href="tel:0433377173" className="qc-card">
-                  <span>Marina &bull; Automatic</span>
-                  <strong>0433 377 173</strong>
-                </a>
+                {instructors.map((inst) => (
+                  <button
+                    key={inst.id}
+                    type="button"
+                    onClick={() => handleDemoContactClick(inst.shortName, 'Demo Contact')}
+                    className="qc-card"
+                    style={{ textAlign: 'left', cursor: 'pointer' }}
+                    title={demoMode.contactNotice}
+                  >
+                    <span>
+                      {inst.shortName} &bull; {inst.role}
+                    </span>
+                    <strong>{inst.phone}</strong>
+                  </button>
+                ))}
               </div>
 
               <div className="mini-faqs">
-                {FAQS.slice(0, 4).map((item) => (
+                {faqs.slice(0, 4).map((item) => (
                   <details key={item.q} className="faq-item dark">
                     <summary>{item.q}</summary>
                     <p>{item.a}</p>
                   </details>
                 ))}
                 <Link to="/faq" className="text-link text-link-gold">
-                  Read all {FAQS.length} FAQs →
+                  Read all {faqs.length} FAQs →
                 </Link>
               </div>
             </div>
 
             <div className="booking-form-card reveal">
-              <h3>Send an enquiry</h3>
-              <p className="form-sub">Opens your email draft, or tap SMS to text us between lessons.</p>
+              <div className="form-header-row">
+                <h3>Send an enquiry</h3>
+                <span className="demo-pill">{demoMode.badge}</span>
+              </div>
+              <p className="form-sub">
+                Generates a simulated enquiry summary in Demo Mode (sample recipient: {contact.email}).
+              </p>
 
-              {submitted && (
+              {(submitted || demoNotice) && (
                 <div className="form-toast" role="status">
-                  Email draft opened. Prefer texting?{' '}
-                  <a
-                    href={`sms:${targetSmsPhone}?body=${encodeURIComponent(buildSummaryText())}`}
-                  >
-                    Tap here to send as SMS →
-                  </a>
+                  <div>{demoNotice || demoMode.enquiryNotice}</div>
+                  {submitted && (
+                    <pre className="demo-summary-pre">{buildSummaryText()}</pre>
+                  )}
                 </div>
               )}
 
@@ -750,7 +749,7 @@ export default function HomePage() {
                     <input
                       name="Name"
                       required
-                      placeholder="Alex Smith"
+                      placeholder="Jordan Taylor"
                       value={form.name}
                       onChange={(e) => setForm({ ...form, name: e.target.value })}
                     />
@@ -761,7 +760,7 @@ export default function HomePage() {
                       name="Phone"
                       type="tel"
                       required
-                      placeholder="04XX XXX XXX"
+                      placeholder="(555) 010-0000"
                       value={form.phone}
                       onChange={(e) => setForm({ ...form, phone: e.target.value })}
                     />
@@ -790,6 +789,7 @@ export default function HomePage() {
                       <option>1 Lesson (60 min)</option>
                       <option>3-Lesson Block</option>
                       <option>5-Lesson Block</option>
+                      <option>5-Lesson Block ($415)</option>
                       <option>10-Lesson Block</option>
                       <option>Pre-test lesson / Car hire</option>
                       <option>Gift Certificate</option>
@@ -801,7 +801,7 @@ export default function HomePage() {
                   <span>Suburb</span>
                   <input
                     name="Suburb"
-                    placeholder="e.g. Penrith, Glenmore Park, Jordan Springs"
+                    placeholder="e.g. Oakridge, Riverdale, Meadowbrook"
                     value={form.suburb}
                     onChange={(e) => setForm({ ...form, suburb: e.target.value })}
                   />
@@ -820,16 +820,20 @@ export default function HomePage() {
 
                 <div className="form-actions">
                   <button type="submit" className="btn btn-gold btn-lg btn-block">
-                    Open email enquiry →
+                    Preview demo enquiry →
                   </button>
-                  <a
-                    href={`sms:${targetSmsPhone}?body=${encodeURIComponent(
-                      buildSummaryText() || 'Hi, I would like to enquire about driving lessons.'
-                    )}`}
-                    className="btn btn-outline-light btn-block"
-                  >
-                    Text us instead (0426 446 955)
-                  </a>
+                  {submitted && (
+                    <button
+                      type="button"
+                      className="btn btn-outline-light btn-block"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setDemoNotice('');
+                      }}
+                    >
+                      Reset demo preview
+                    </button>
+                  )}
                 </div>
               </form>
             </div>

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { SITE_CONFIG } from '../config/siteConfig';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home', end: true },
@@ -13,6 +14,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const { brand, contact, demoMode, instructors } = SITE_CONFIG;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -37,18 +39,27 @@ export default function Header() {
       <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
         <div className="top-utility-bar">
           <div className="container top-utility-inner">
-            <span>Penrith &amp; surrounding suburbs &bull; Serving local families for 35+ years</span>
+            <span>
+              {demoMode.enabled && (
+                <span className="demo-pill" title={demoMode.bannerText}>
+                  {demoMode.badge}
+                </span>
+              )}
+              {brand.regionDetail} &bull; {brand.experienceTagline}
+            </span>
             <span className="utility-right">
-              Mon–Fri 7am–6pm &bull; Weekends 7am–1pm &bull; Text{' '}
-              <a href="sms:0426446955">0426 446 955</a>
+              {contact.hours.summary} &bull; Demo Line{' '}
+              <Link to="/#book" title={demoMode.contactNotice}>
+                {contact.primaryPhone}
+              </Link>
             </span>
           </div>
         </div>
 
         <div className="header-wrap">
           <div className="header-inner">
-            <Link to="/" className="brand-link" aria-label="Penrith Driving School home">
-              <img src="/assets/logo.webp" alt="Penrith Driving School" />
+            <Link to="/" className="brand-link" aria-label={`${brand.name} home`}>
+              <img src={brand.logo} alt={brand.name} />
             </Link>
 
             <nav className="desktop-nav" aria-label="Primary navigation">
@@ -65,12 +76,16 @@ export default function Header() {
             </nav>
 
             <div className="header-actions">
-              <a href="tel:0426446955" className="btn btn-gold btn-sm header-call">
+              <Link
+                to="/#book"
+                className="btn btn-gold btn-sm header-call"
+                title={demoMode.contactNotice}
+              >
                 <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
-                0426 446 955
-              </a>
+                {contact.primaryPhone}
+              </Link>
 
               <button
                 type="button"
@@ -105,13 +120,17 @@ export default function Header() {
             ))}
           </div>
           <div className="mobile-drawer-cta">
-            <p className="drawer-label">Call or text between lessons</p>
-            <a href="tel:0426446955" className="btn btn-gold btn-block">
-              Geoff (Auto/Manual): 0426 446 955
-            </a>
-            <a href="tel:0433377173" className="btn btn-outline-light btn-block">
-              Marina (Auto): 0433 377 173
-            </a>
+            <p className="drawer-label">Demo contact placeholders</p>
+            {instructors.map((inst, idx) => (
+              <Link
+                key={inst.id}
+                to="/#book"
+                onClick={() => setMenuOpen(false)}
+                className={`btn ${idx === 0 ? 'btn-gold' : 'btn-outline-light'} btn-block`}
+              >
+                {inst.shortName} ({inst.role}): {inst.phone}
+              </Link>
+            ))}
           </div>
         </div>
       </div>

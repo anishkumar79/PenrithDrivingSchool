@@ -1,0 +1,31 @@
+name: Generic Demo Validation
+
+on:
+  push:
+    branches:
+      - generic
+  pull_request:
+    branches:
+      - generic
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout generic branch
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run privacy audit
+        run: npm run audit:privacy
+
+      - name: Build production bundle
+        run: npm run build

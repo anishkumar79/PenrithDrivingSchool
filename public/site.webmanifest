@@ -1,0 +1,16 @@
+{
+  "name": "Horizon Driving Academy — Demo",
+  "short_name": "Horizon Drive",
+  "description": "Generic driving school demonstration website showcasing automatic and manual lesson bookings, pricing packages, logbook calculator, and suburb coverage.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07090f",
+  "theme_color": "#0b101b",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
