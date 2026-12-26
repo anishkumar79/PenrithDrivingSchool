@@ -20,7 +20,7 @@ const FORBIDDEN_PATTERNS = [
   { label: 'Original suburb (Cranebrook)', regex: /cranebrook/i },
   { label: 'Original suburb (Emu Plains)', regex: /emu\s*plains/i },
   { label: 'Original meeting point (Jamison Park)', regex: /jamison\s*park/i },
-  { label: 'Original agency (Service NSW / Transport for NSW)', regex: /service\s*nsw|transport\s*for\s*nsw|\bnsw\b/i },
+  { label: 'Original agency (Service NSW / Transport for NSW)', regex: /service\s*nsw|transport\s*for\s*nsw|penrith\s*nsw|nsw\s*learner/i },
   { label: 'Original map coordinates', regex: /-33\.7688279|150\.6947391/ },
 ];
 

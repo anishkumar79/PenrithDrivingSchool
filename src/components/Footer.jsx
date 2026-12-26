@@ -116,6 +116,7 @@ export default function Footer() {
               <li><Link to="/prices">Pricing &amp; Packages</Link></li>
               <li><Link to="/areas">Lesson Areas</Link></li>
               <li><Link to="/faq">FAQs</Link></li>
+              <li><Link to="/technology-partner">Technology Partner</Link></li>
             </ul>
           </div>
 
@@ -158,9 +159,9 @@ export default function Footer() {
           <p className="footer-copy">
             © {new Date().getFullYear()} {brand.copyrightHolder}. Generic demonstration website.
           </p>
-          <span className="powered-by">
-            {demoMode.badge.toUpperCase()} &bull; REUSABLE TEMPLATE
-          </span>
+          <Link to="/technology-partner" className="powered-by" title="Technology Partner: JobGen.AI">
+            POWERED BY JOBGEN.AI
+          </Link>
         </div>
       </div>
     </footer>
