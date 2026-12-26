@@ -104,6 +104,7 @@ export default function Footer() {
               <li><Link to="/prices">Pricing &amp; Packages</Link></li>
               <li><Link to="/areas">Lesson Areas</Link></li>
               <li><Link to="/faq">FAQs</Link></li>
+              <li><Link to="/technology-partner">Technology Partner</Link></li>
             </ul>
           </div>
 
@@ -122,14 +123,13 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-copy">© {new Date().getFullYear()} Penrith Driving School. All rights reserved.</p>
-          <a
-            href="https://jobgen.ai/"
-            target="_blank"
-            rel="noreferrer"
+          <Link
+            to="/technology-partner"
             className="powered-by"
+            title="Technology Partner: JobGen.AI"
           >
             POWERED BY JOBGEN.AI
-          </a>
+          </Link>
         </div>
       </div>
     </footer>

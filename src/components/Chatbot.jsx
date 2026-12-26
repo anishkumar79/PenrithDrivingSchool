@@ -1,6 +1,8 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { EMAIL_ADDRESS } from '../data/schoolData';
 
+const AI_AVATAR_SRC = '/partners/jobgen/jenny-front.webp';
+
 const QUICK_REPLIES = [
   'Prices & packages',
   'Auto vs Manual',
@@ -82,9 +84,11 @@ export default function Chatbot() {
         <div className="chat-window" role="dialog" aria-label="Penrith Driving School Chat">
           <div className="chat-head">
             <div className="chat-head-left">
-              <span className="chat-avatar" aria-hidden="true">L</span>
+              <span className="chat-avatar">
+                <img src={AI_AVATAR_SRC} alt="Penrith Driving School AI Assistant" />
+              </span>
               <div>
-                <strong>Penrith Driving School</strong>
+                <strong>Penrith Driving School AI</strong>
                 <span className="chat-status">
                   <i className="status-dot" /> Quick answers &bull; Penrith NSW
                 </span>
@@ -147,11 +151,24 @@ export default function Chatbot() {
         </div>
       )}
 
+      {!open && (
+        <button
+          type="button"
+          className="chat-callout"
+          onClick={() => setOpen(true)}
+          aria-label="Open AI chat assistant"
+        >
+          <span className="status-dot" aria-hidden="true" />
+          <span className="chat-callout-title">Ask me!</span>
+          <span className="chat-callout-sub">Prices &amp; Lessons</span>
+        </button>
+      )}
+
       <button
         type="button"
-        className={`chat-fab ${open ? 'is-open' : ''}`}
+        className={`chat-fab ${open ? 'is-open' : 'has-avatar'}`}
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close chat assistant' : 'Open chat assistant'}
+        aria-label={open ? 'Close chat assistant' : 'Open AI chat assistant'}
       >
         {!open && <span className="chat-fab-ring" aria-hidden="true" />}
         {!open && <span className="chat-fab-ring ring-2" aria-hidden="true" />}
@@ -161,9 +178,12 @@ export default function Chatbot() {
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         ) : (
-          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          </svg>
+          <>
+            <span className="chat-fab-avatar-wrap">
+              <img src={AI_AVATAR_SRC} alt="AI Receptionist Assistant" className="chat-fab-avatar" />
+            </span>
+            <span className="chat-fab-badge" aria-hidden="true">1</span>
+          </>
         )}
       </button>
     </div>
