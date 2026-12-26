@@ -1,14 +1,15 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FAQS } from '../data/schoolData';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { useScrollReveal } from '../components/MotionPrimitives';
 
 export default function FaqPage() {
+  const { faqs, instructors } = SITE_CONFIG;
   const [query, setQuery] = useState('');
   useScrollReveal([]);
 
   const q = query.trim().toLowerCase();
-  const filtered = FAQS.filter(
+  const filtered = faqs.filter(
     (f) => f.q.toLowerCase().includes(q) || f.a.toLowerCase().includes(q)
   );
 
@@ -21,7 +22,7 @@ export default function FaqPage() {
             Frequently asked <em>questions</em>
           </h1>
           <p className="page-hero-sub">
-            Clear answers about pricing, hours, logbook credits, payments, and test-day car hire.
+            Clear sample answers about pricing, hours, logbook credits, enquiries, and test-day car hire.
           </p>
         </div>
       </section>
@@ -35,7 +36,7 @@ export default function FaqPage() {
             </svg>
             <input
               type="search"
-              placeholder="Search questions (e.g. logbook, PayPal, manual)..."
+              placeholder="Search questions (e.g. logbook, automatic, manual)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search FAQs"
@@ -51,14 +52,16 @@ export default function FaqPage() {
             ))}
             {!filtered.length && (
               <p className="empty-text" style={{ textAlign: 'center' }}>
-                No questions match “{query}”. Feel free to ask us directly!
+                No questions match “{query}”. Feel free to use the enquiry form!
               </p>
             )}
           </div>
 
           <div className="faq-cta-card reveal">
             <h3>Still have a question?</h3>
-            <p>Text Geoff (0426 446 955) or Marina (0433 377 173), or send an enquiry online.</p>
+            <p>
+              Demo placeholders: {instructors.map((i) => `${i.shortName} (${i.phone})`).join(' or ')}, or submit a sample enquiry online.
+            </p>
             <Link to="/#book" className="btn btn-gold">
               Ask Another Question →
             </Link>

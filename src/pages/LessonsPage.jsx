@@ -1,16 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { LESSON_CATEGORIES } from '../data/schoolData';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { useScrollReveal } from '../components/MotionPrimitives';
 
 export default function LessonsPage() {
+  const { brand, lessonCategories } = SITE_CONFIG;
   useScrollReveal([]);
 
   return (
     <main>
       <section className="page-hero theme-dark">
         <div className="container">
-          <span className="eyebrow eyebrow-gold">Driving Lessons &bull; Penrith NSW</span>
+          <span className="eyebrow eyebrow-gold">Driving Lessons &bull; {brand.region}</span>
           <h1 className="page-hero-title">
             Lessons built for <em>safe driving</em>
           </h1>
@@ -21,7 +22,7 @@ export default function LessonsPage() {
         </div>
       </section>
 
-      {LESSON_CATEGORIES.map((cat, idx) => (
+      {lessonCategories.map((cat, idx) => (
         <section
           key={cat.id}
           id={cat.id}

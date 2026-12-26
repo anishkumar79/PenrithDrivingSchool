@@ -1,26 +1,27 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { CORE_SUBURBS, EXTENDED_SUBURBS } from '../data/schoolData';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { useScrollReveal } from '../components/MotionPrimitives';
 
 export default function AreasPage() {
+  const { brand, contact, authority, coreSuburbs, extendedSuburbs } = SITE_CONFIG;
   const [query, setQuery] = useState('');
   useScrollReveal([]);
 
   const q = query.trim().toLowerCase();
-  const coreFiltered = CORE_SUBURBS.filter((s) => s.toLowerCase().includes(q));
-  const extFiltered = EXTENDED_SUBURBS.filter((s) => s.toLowerCase().includes(q));
+  const coreFiltered = coreSuburbs.filter((s) => s.toLowerCase().includes(q));
+  const extFiltered = extendedSuburbs.filter((s) => s.toLowerCase().includes(q));
 
   return (
     <main>
       <section className="page-hero theme-dark">
         <div className="container">
-          <span className="eyebrow eyebrow-gold">Local Pickup &amp; Test Routes</span>
+          <span className="eyebrow eyebrow-gold">Sample Pickup &amp; Test Routes</span>
           <h1 className="page-hero-title">
             Lesson <em>areas</em>
           </h1>
           <p className="page-hero-sub">
-            Serving Penrith and 21 neighbouring core suburbs with pickup and drop-off.
+            Serving {brand.region} and {coreSuburbs.length} neighbouring sample suburbs with local pickup and drop-off.
           </p>
         </div>
       </section>
@@ -34,7 +35,7 @@ export default function AreasPage() {
             </svg>
             <input
               type="search"
-              placeholder="Search your suburb..."
+              placeholder="Search sample suburbs (e.g. Oakridge, Riverdale)..."
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               aria-label="Search lesson area suburbs"
@@ -63,7 +64,7 @@ export default function AreasPage() {
                 <h2>Extended Areas ({extFiltered.length})</h2>
               </div>
               <p className="area-note">
-                We don’t generally pick up in these suburbs. If we do, an extra fee applies — or meet us at Penrith Station / Jamison Park.
+                Outside the standard pickup zone — an extra fee applies, or meet at {contact.meetingPoints}.
               </p>
               <div className="suburb-chips left">
                 {extFiltered.map((s) => (
@@ -84,21 +85,21 @@ export default function AreasPage() {
             <div className="info-card reveal">
               <h3>Why the area matters</h3>
               <p>
-                We teach in areas covering what Service NSW tests: traffic lights, roundabouts,
+                Lessons cover what {authority.testingAgency} assessors evaluate: traffic lights, roundabouts,
                 quiet streets, multi-lane roads, intersections, hills, bends, and crests.
               </p>
             </div>
             <div className="info-card reveal">
               <h3>Easy meeting points</h3>
               <p>
-                Living further out? Meet us conveniently at Penrith Station, Jamison Park, or
-                another agreed local spot to avoid travel surcharges.
+                Living further out? Meet conveniently at {contact.meetingPoints}, or another
+                agreed local spot to avoid travel surcharges.
               </p>
             </div>
             <div className="info-card reveal">
-              <h3>Operating hours</h3>
+              <h3>Sample operating hours</h3>
               <p>
-                Monday to Friday 7 am to 6 pm, and weekends 7 am to 1 pm. Lessons outside these
+                {contact.hours.weekdays}, and {contact.hours.weekends}. Lessons outside standard
                 hours may attract a surcharge.
               </p>
             </div>

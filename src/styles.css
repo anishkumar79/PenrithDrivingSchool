@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Penrith Driving School — Editorial Dark/Light Design System
-   Display: Anton | UI & Body: Manrope | Accent: Safety Gold (#FFD000)
+   Horizon Driving Academy (Generic Demo) — Editorial Dark/Light Design System
+   Display: Manrope / Instrument Serif | Accent: Safety Gold (#FFD000)
    ========================================================================== */
 
 :root {
@@ -3011,4 +3011,75 @@ textarea {
 
 .metric-item:hover {
   background: rgba(255, 208, 0, 0.06);
+}
+
+/* Demo Mode & Config-Driven Showcase Helpers */
+.demo-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  margin-right: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  border: 1px solid rgba(255, 208, 0, 0.35);
+  color: var(--gold);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.form-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.form-header-row .demo-pill {
+  margin-right: 0;
+}
+
+.demo-summary-pre {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(7, 9, 15, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f8fafc;
+  font-family: inherit;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.demo-inline-note {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--gold);
+  background: var(--gold-soft);
+  border: 1px solid rgba(255, 208, 0, 0.28);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+}
+
+.footer-link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: color 0.2s ease;
+}
+
+.footer-link-btn:hover {
+  color: var(--gold);
+}
+
+button.social-pill {
+  font-family: inherit;
+  cursor: pointer;
 }

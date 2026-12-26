@@ -1,12 +1,13 @@
 {
-  "name": "penrith-driving-school",
+  "name": "horizon-driving-academy-demo",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "audit:privacy": "node scripts/privacy-audit.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

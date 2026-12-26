@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PRICING } from '../data/schoolData';
+import { SITE_CONFIG } from '../config/siteConfig';
 import { useScrollReveal } from '../components/MotionPrimitives';
 
 export default function PricesPage() {
+  const { brand, pricing, coreSuburbs } = SITE_CONFIG;
   const [tab, setTab] = useState('all');
   useScrollReveal([tab]);
 
@@ -14,12 +15,12 @@ export default function PricesPage() {
     <main>
       <section className="page-hero theme-dark">
         <div className="container">
-          <span className="eyebrow eyebrow-gold">GST Included &bull; No Hidden Fees</span>
+          <span className="eyebrow eyebrow-gold">Sample Rates &bull; Tax Included</span>
           <h1 className="page-hero-title">
             Clear lesson <em>prices</em>
           </h1>
           <p className="page-hero-sub">
-            Single 60-minute lessons or discounted blocks of 3, 5, and 10 lessons. Valid for 6 months from purchase.
+            Single 60-minute lessons or discounted blocks of 3, 5, and 10 lessons. Valid for 6 months from purchase (demo rates shown).
           </p>
         </div>
       </section>
@@ -52,13 +53,13 @@ export default function PricesPage() {
               <div className="compare-card reveal">
                 <div className="compare-head">
                   <div>
-                    <span className="eyebrow">Geoff or Marina</span>
-                    <h2>Automatic</h2>
+                    <span className="eyebrow">{pricing.auto.note}</span>
+                    <h2>{pricing.auto.label}</h2>
                   </div>
                   <span className="compare-from">From $85</span>
                 </div>
                 <div className="compare-rows">
-                  {PRICING.auto.packages.map((p) => (
+                  {pricing.auto.packages.map((p) => (
                     <div key={p.id} className={`compare-row ${p.popular ? 'highlight' : ''}`}>
                       <div>
                         <strong>{p.name}</strong>
@@ -76,7 +77,7 @@ export default function PricesPage() {
                       <small>Includes assessment</small>
                     </div>
                     <div className="compare-price">
-                      <b>From $100</b>
+                      <b>From {pricing.auto.preTest}</b>
                     </div>
                   </div>
                 </div>
@@ -90,13 +91,13 @@ export default function PricesPage() {
               <div className="compare-card dark reveal">
                 <div className="compare-head">
                   <div>
-                    <span className="eyebrow eyebrow-gold">With Geoff</span>
-                    <h2>Manual</h2>
+                    <span className="eyebrow eyebrow-gold">{pricing.manual.note}</span>
+                    <h2>{pricing.manual.label}</h2>
                   </div>
                   <span className="compare-from gold">From $90</span>
                 </div>
                 <div className="compare-rows">
-                  {PRICING.manual.packages.map((p) => (
+                  {pricing.manual.packages.map((p) => (
                     <div key={p.id} className={`compare-row ${p.popular ? 'highlight' : ''}`}>
                       <div>
                         <strong>{p.name}</strong>
@@ -114,7 +115,7 @@ export default function PricesPage() {
                       <small>Includes assessment</small>
                     </div>
                     <div className="compare-price">
-                      <b>From $105</b>
+                      <b>From {pricing.manual.preTest}</b>
                     </div>
                   </div>
                 </div>
@@ -136,19 +137,19 @@ export default function PricesPage() {
           <div className="info-cards-grid">
             <div className="info-card reveal">
               <h3>90 &amp; 120 Min Sessions</h3>
-              <p>Longer lessons are available when you want extra highway, parking, or test-route practice in one booking.</p>
+              <p>Longer lessons are available when learners want extra highway, parking, or test-route practice in one booking.</p>
             </div>
             <div className="info-card reveal">
               <h3>Prepaid Bookings</h3>
-              <p>Lessons and packages must be prepaid before bookings are confirmed or reserved. Packages are valid for 6 months.</p>
+              <p>In a live deployment, lessons and packages are prepaid before bookings are confirmed. Sample packages are valid for 6 months.</p>
             </div>
             <div className="info-card reveal">
-              <h3>Avoid Extra Fees</h3>
-              <p>Direct bank/internet transfer, EFTPOS, or card over the phone avoid extra fees. PayPal orders incur processing fees.</p>
+              <h3>Demo Payment Flow</h3>
+              <p>No live payments or card details are collected in this demonstration site. Flexible payment methods can be configured per client.</p>
             </div>
             <div className="info-card reveal">
               <h3>Extended Areas</h3>
-              <p>Lessons or tests outside our normal 22 core Penrith suburbs incur a small surcharge. Contact us for an exact quote.</p>
+              <p>Lessons or tests outside the {coreSuburbs.length} core {brand.region} suburbs incur a small sample travel surcharge.</p>
             </div>
           </div>
         </div>
